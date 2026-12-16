@@ -4,13 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Sanadak — سندك | المساعد الدراسي والمجسمات 3D</title>
-  <!-- أيقونة التطبيق من جذر المستودع -->
   <link rel="icon" type="image/png" href="./1000113048.png" />
-  <!-- تحميل Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- تحميل Three.js للرسومات والمجسمات ثلاثية الأبعاد -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <!-- خط Cairo العربي -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -21,16 +17,17 @@
     }
     body {
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background-color: #0f172a;
+      background: radial-gradient(circle at top, #172554 0%, #0f172a 45%, #070c17 100%);
       color: #f8fafc;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
     }
     .sanadak-card {
-      background-color: #1e293b;
-      border: 1px solid #334155;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
     }
     .fade-in {
       animation: fadeSlideIn 0.25s ease-out forwards;
@@ -68,8 +65,7 @@
     <header class="sanadak-card rounded-2xl p-4 sm:p-5">
       <div class="flex items-center justify-between gap-3 flex-wrap">
         <div class="flex items-center gap-3.5 min-w-0">
-          <!-- إطار الأيقونة مع صورة المستودع وبديل SVG تلقائي -->
-          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0f172a] border border-[#334155] overflow-hidden flex items-center justify-center shrink-0">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#070c17] border border-[#38bdf8]/40 shadow-inner overflow-hidden flex items-center justify-center shrink-0">
             <img
               id="app-icon-img"
               src="./1000113048.png"
@@ -99,21 +95,20 @@
           </div>
         </div>
 
-        <!-- شارة الحالة الحية -->
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0f172a] border border-[#334155] text-xs font-bold shrink-0">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#070c17]/80 border border-[#334155] text-xs font-bold shrink-0">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="text-slate-200">متصل وجاهز</span>
+          <span class="text-slate-200">استوديو 3D نشط</span>
         </div>
       </div>
     </header>
 
     <!-- 2. شريط التنقل بين الاستوديو والدروس المحفوظة -->
-    <nav class="grid grid-cols-2 gap-2 bg-[#1e293b] p-1.5 rounded-2xl border border-[#334155] sticky top-2 z-30 shadow-lg">
+    <nav class="grid grid-cols-2 gap-2 bg-[#1e293b]/95 p-1.5 rounded-2xl border border-[#334155] sticky top-2 z-30 shadow-xl backdrop-blur">
       <button
         id="nav-btn-studio"
         type="button"
         onclick="switchTab('studio')"
-        class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-[#38bdf8] text-[#0f172a] flex items-center justify-center gap-2"
+        class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-[#38bdf8] text-[#0f172a] flex items-center justify-center gap-2 shadow-sm"
       >
         <span>🧊</span>
         <span>استوديو الدرس والمجسم 3D</span>
@@ -130,13 +125,13 @@
       </button>
     </nav>
 
-    <!-- صندوق تنبيهات داخل الواجهة (بديل آمن لـ alert) -->
+    <!-- صندوق تنبيهات داخل الواجهة -->
     <div id="ui-banner" class="hidden rounded-2xl bg-[#38bdf8]/15 border border-[#38bdf8]/40 px-4 py-3 text-xs sm:text-sm text-sky-200 flex items-center justify-between gap-2 fade-in">
       <span id="ui-banner-text"></span>
       <button type="button" onclick="hideBanner()" class="text-[#38bdf8] hover:text-white font-bold px-2">✕</button>
     </div>
 
-    <!-- 3. تبويب الاستوديو (الإدخال المزدوج + العارض 3D + الشرح المنظم) -->
+    <!-- 3. تبويب الاستوديو -->
     <main id="tab-studio" class="space-y-4 fade-in">
 
       <!-- بطاقة استوديو الإدخال المزدوج -->
@@ -149,7 +144,7 @@
           <span class="text-[11px] text-slate-400">رياضيات • كيمياء • فيزياء • علوم</span>
         </div>
 
-        <!-- رفع أو التقاط صورة الدرس مع معاينة حية -->
+        <!-- رفع أو التقاط صورة الدرس -->
         <div class="space-y-2">
           <input
             id="lesson-photo-input"
@@ -163,7 +158,7 @@
           <div
             id="photo-dropzone"
             onclick="document.getElementById('lesson-photo-input').click()"
-            class="border-2 border-dashed border-[#334155] hover:border-[#38bdf8] bg-[#0f172a]/70 rounded-2xl p-4 text-center cursor-pointer transition group"
+            class="border-2 border-dashed border-[#334155] hover:border-[#38bdf8] bg-[#070c17]/75 rounded-2xl p-4 text-center cursor-pointer transition group"
           >
             <div class="w-11 h-11 mx-auto rounded-xl bg-[#38bdf8]/10 text-[#38bdf8] flex items-center justify-center mb-2 group-hover:scale-105 transition">
               <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -176,7 +171,7 @@
           </div>
 
           <!-- معاينة الصورة المرفوعة -->
-          <div id="photo-preview-box" class="hidden relative rounded-2xl overflow-hidden bg-[#0f172a] border border-[#38bdf8]/50">
+          <div id="photo-preview-box" class="hidden relative rounded-2xl overflow-hidden bg-[#070c17] border border-[#38bdf8]/50">
             <img id="photo-preview-img" src="" alt="معاينة صورة الدرس" class="w-full max-h-56 object-contain mx-auto" />
             <div class="absolute top-2.5 left-2.5">
               <button
@@ -187,14 +182,14 @@
                 إزالة الصورة ✕
               </button>
             </div>
-            <div class="px-3.5 py-2 bg-[#0f172a]/95 border-t border-[#334155] text-[11px] text-[#38bdf8] flex items-center justify-between">
+            <div class="px-3.5 py-2 bg-[#070c17]/95 border-t border-[#334155] text-[11px] text-[#38bdf8] flex items-center justify-between">
               <span>✓ تم تحميل صورة الدرس</span>
               <span id="photo-file-label" class="text-slate-400 truncate max-w-[180px]"></span>
             </div>
           </div>
         </div>
 
-        <!-- مربع كتابة وصف الدرس أو المعادلة أو الرسمة -->
+        <!-- مربع كتابة وصف الدرس -->
         <div class="space-y-1.5">
           <label for="lesson-text-input" class="block text-xs font-bold text-slate-300">
             اكتب عنوان الدرس، المعادلة، أو وصف الرسمة المطلوب شرحها وتجسيمها:
@@ -203,18 +198,18 @@
             id="lesson-text-input"
             rows="3"
             placeholder="مثال: القطع المكافئ والمحرق والمحور، أو بنية الذرة والمدارات الإلكترونية، أو الملف اللولبي والحقل المغناطيسي، أو الخلية والعضيات..."
-            class="w-full rounded-2xl bg-[#0f172a] border border-[#334155] p-3.5 text-xs sm:text-sm text-white placeholder-slate-500 leading-relaxed focus:outline-none focus:border-[#38bdf8]"
+            class="w-full rounded-2xl bg-[#070c17]/90 border border-[#334155] p-3.5 text-xs sm:text-sm text-white placeholder-slate-500 leading-relaxed focus:outline-none focus:border-[#38bdf8]"
           ></textarea>
         </div>
 
-        <!-- أزرار القوالب السريعة بنقرة واحدة -->
+        <!-- القوالب السريعة -->
         <div class="space-y-2">
           <div class="text-xs font-bold text-slate-400">قوالب سريعة جاهزة للتجربة بنقرة واحدة:</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
               type="button"
               onclick="selectPreset('math')"
-              class="p-2.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-[#334155] hover:border-[#38bdf8]/60 text-right transition flex items-center gap-2.5"
+              class="p-2.5 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] hover:border-[#38bdf8]/60 text-right transition flex items-center gap-2.5"
             >
               <span class="w-8 h-8 rounded-lg bg-sky-500/15 text-[#38bdf8] flex items-center justify-center text-base shrink-0">📐</span>
               <div class="min-w-0">
@@ -226,7 +221,7 @@
             <button
               type="button"
               onclick="selectPreset('chemistry')"
-              class="p-2.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-[#334155] hover:border-[#38bdf8]/60 text-right transition flex items-center gap-2.5"
+              class="p-2.5 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] hover:border-[#38bdf8]/60 text-right transition flex items-center gap-2.5"
             >
               <span class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-300 flex items-center justify-center text-base shrink-0">⚛️</span>
               <div class="min-w-0">
@@ -238,7 +233,7 @@
             <button
               type="button"
               onclick="selectPreset('physics')"
-              class="p-2.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-[#334155] hover:border-[#38bdf8]/60 text-right transition flex items-center gap-2.5"
+              class="p-2.5 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] hover:border-[#38bdf8]/60 text-right transition flex items-center gap-2.5"
             >
               <span class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-300 flex items-center justify-center text-base shrink-0">🧲</span>
               <div class="min-w-0">
@@ -250,7 +245,7 @@
             <button
               type="button"
               onclick="selectPreset('biology')"
-              class="p-2.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-[#334155] hover:border-[#38bdf8]/60 text-right transition flex items-center gap-2.5"
+              class="p-2.5 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] hover:border-[#38bdf8]/60 text-right transition flex items-center gap-2.5"
             >
               <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-300 flex items-center justify-center text-base shrink-0">🧬</span>
               <div class="min-w-0">
@@ -266,13 +261,13 @@
           id="analyze-generate-btn"
           type="button"
           onclick="runAnalysisAnd3D()"
-          class="w-full py-3.5 px-5 rounded-2xl bg-[#38bdf8] hover:bg-sky-400 active:scale-[0.99] text-[#0f172a] font-black text-sm sm:text-base shadow-lg shadow-sky-500/20 transition flex items-center justify-center gap-2"
+          class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-[#38bdf8] to-sky-400 hover:brightness-105 active:scale-[0.99] text-[#070c17] font-black text-sm sm:text-base shadow-lg shadow-sky-500/25 transition flex items-center justify-center gap-2"
         >
           <span>✨ تحليل الدرس وتوليد المجسم 3D</span>
         </button>
 
         <!-- مؤشر التحميل -->
-        <div id="loading-box" class="hidden rounded-2xl bg-[#0f172a] border border-[#38bdf8]/40 p-4 text-center space-y-2">
+        <div id="loading-box" class="hidden rounded-2xl bg-[#070c17] border border-[#38bdf8]/40 p-4 text-center space-y-2">
           <div class="w-8 h-8 mx-auto border-4 border-[#38bdf8] border-t-transparent rounded-full animate-spin"></div>
           <p class="text-xs sm:text-sm font-bold text-[#38bdf8]">جاري تحليل الدرس وبناء المجسم ثلاثي الأبعاد...</p>
         </div>
@@ -290,25 +285,34 @@
             </h2>
           </div>
 
-          <button
-            type="button"
-            onclick="saveCurrentLessonToLibrary()"
-            class="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold transition flex items-center gap-1.5"
-          >
-            <span>💾</span>
-            <span>حفظ الدرس</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button
+              id="auto-rotate-btn"
+              type="button"
+              onclick="toggleAutoRotate()"
+              class="px-3 py-1.5 rounded-xl bg-[#070c17] hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition"
+            >
+              🔄 دوران تلقائي
+            </button>
+            <button
+              type="button"
+              onclick="saveCurrentLessonToLibrary()"
+              class="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold transition flex items-center gap-1.5"
+            >
+              <span>💾</span>
+              <span>حفظ الدرس</span>
+            </button>
+          </div>
         </div>
 
         <!-- مساحة العرض ثلاثي الأبعاد -->
-        <div class="relative w-full h-72 sm:h-96 rounded-2xl bg-[#070c17] border border-[#334155] overflow-hidden">
+        <div class="relative w-full h-72 sm:h-96 rounded-2xl bg-[#050811] border border-[#334155] overflow-hidden shadow-inner">
           <div id="three-viewport" class="w-full h-full touch-none cursor-grab active:cursor-grabbing"></div>
 
           <div class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#0f172a]/85 border border-[#334155] text-[10px] text-slate-300 pointer-events-none">
             👆 اسحب للتدوير • 🤏 قرّب/بعّد للتكبير
           </div>
 
-          <!-- بطاقة توضيح الجزء المحدد -->
           <div id="part-info-card" class="hidden absolute bottom-2.5 right-2.5 left-2.5 p-3 rounded-xl bg-[#0f172a]/95 border border-[#38bdf8]/60 fade-in">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -322,7 +326,7 @@
         </div>
 
         <!-- شريط تفكيك الأجزاء -->
-        <div class="p-3 rounded-xl bg-[#0f172a] border border-[#334155] flex items-center gap-3">
+        <div class="p-3 rounded-xl bg-[#070c17]/80 border border-[#334155] flex items-center gap-3">
           <label for="explode-range" class="text-xs font-bold text-slate-200 shrink-0">🧩 تفكيك الأجزاء:</label>
           <input
             id="explode-range"
@@ -336,47 +340,47 @@
           <span id="explode-value-label" class="text-xs font-mono font-bold text-[#38bdf8] w-10 text-left">0%</span>
         </div>
 
-        <!-- أزرار التحكم بالعرض (شبكي، تقريب، تبعيد، إعادة ضبط) -->
+        <!-- أزرار التحكم بالعرض -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <button
             id="wireframe-toggle-btn"
             type="button"
             onclick="toggleWireframeMode()"
-            class="py-2 px-3 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition"
+            class="py-2 px-3 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition"
           >
             🕸️ وضع الهيكل الشبكي
           </button>
           <button
             type="button"
             onclick="adjustZoom(-1.0)"
-            class="py-2 px-3 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition"
+            class="py-2 px-3 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition"
           >
             ➕ تقريب العدسة
           </button>
           <button
             type="button"
             onclick="adjustZoom(1.0)"
-            class="py-2 px-3 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition"
+            class="py-2 px-3 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition"
           >
             ➖ تبعيد العدسة
           </button>
           <button
             type="button"
             onclick="resetViewAngles()"
-            class="py-2 px-3 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition"
+            class="py-2 px-3 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition"
           >
             ↺ إعادة ضبط الزاوية
           </button>
         </div>
 
-        <!-- تسميات الأجزاء القابلة للنقر -->
+        <!-- تسميات الأجزاء -->
         <div class="space-y-1.5 pt-1">
           <div class="text-xs font-bold text-slate-300">أجزاء المجسم (اضغط على أي جزء لتمييزه وعرض شرحه):</div>
           <div id="parts-buttons-list" class="flex flex-wrap gap-2"></div>
         </div>
       </section>
 
-      <!-- لوحة الشرح المنظمة (ملخص الفكرة، القوانين/النقاط الأساسية، شرح أجزاء المجسم) -->
+      <!-- لوحة الشرح المنظمة -->
       <section class="sanadak-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between gap-2 border-b border-[#334155] pb-3">
           <h2 class="text-base sm:text-lg font-black text-white">📖 شرح الدرس المنظم</h2>
@@ -385,19 +389,16 @@
           </span>
         </div>
 
-        <!-- 1. ملخص الفكرة -->
         <div class="space-y-1.5">
           <h3 class="text-xs sm:text-sm font-extrabold text-[#38bdf8]">1. ملخص الفكرة</h3>
-          <p id="explanation-summary" class="text-xs sm:text-sm text-slate-200 leading-relaxed bg-[#0f172a] p-3.5 rounded-xl border border-[#334155]"></p>
+          <p id="explanation-summary" class="text-xs sm:text-sm text-slate-200 leading-relaxed bg-[#070c17]/80 p-3.5 rounded-xl border border-[#334155]"></p>
         </div>
 
-        <!-- 2. القوانين والنقاط الأساسية -->
         <div class="space-y-2">
           <h3 class="text-xs sm:text-sm font-extrabold text-[#38bdf8]">2. القوانين والنقاط الأساسية</h3>
           <ul id="explanation-laws" class="space-y-2"></ul>
         </div>
 
-        <!-- 3. شرح أجزاء المجسم -->
         <div class="space-y-2">
           <h3 class="text-xs sm:text-sm font-extrabold text-[#38bdf8]">3. شرح أجزاء المجسم</h3>
           <div id="explanation-parts-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -560,8 +561,8 @@
     let selectedPartIndex = null;
     let explodeRatio = 0;
     let isWireframe = false;
+    let autoRotateEnabled = true;
 
-    // إعداد مشهد Three.js
     const viewportEl = document.getElementById("three-viewport");
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, Math.max(1, viewportEl.clientWidth) / Math.max(1, viewportEl.clientHeight), 0.1, 100);
@@ -574,14 +575,18 @@
     renderer.setSize(Math.max(1, viewportEl.clientWidth), Math.max(1, viewportEl.clientHeight));
     viewportEl.appendChild(renderer.domElement);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
     scene.add(ambientLight);
-    const keyLight = new THREE.DirectionalLight(0x7dd3fc, 1.15);
+    const keyLight = new THREE.DirectionalLight(0x7dd3fc, 1.25);
     keyLight.position.set(4, 6, 5);
     scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight(0xf59e0b, 0.45);
+    const fillLight = new THREE.DirectionalLight(0xf59e0b, 0.5);
     fillLight.position.set(-4, -3, -4);
     scene.add(fillLight);
+
+    const gridHelper = new THREE.GridHelper(7.5, 14, 0x1e3a8a, 0x1e293b);
+    gridHelper.position.y = -2.0;
+    scene.add(gridHelper);
 
     const modelRoot = new THREE.Group();
     scene.add(modelRoot);
@@ -700,7 +705,7 @@
         loadingBox.classList.add("hidden");
         applyLesson(detectedKey, chosenTitle, badgeLabel);
         showBanner(`تم تحليل "${chosenTitle}" وتحديث المجسم ثلاثي الأبعاد.`);
-      }, 320);
+      }, 300);
     }
 
     function clearModelParts() {
@@ -727,61 +732,64 @@
       if (key === "math") {
         const matSurface = new THREE.MeshStandardMaterial({
           color: 0x38bdf8,
-          roughness: 0.25,
-          metalness: 0.15,
+          roughness: 0.2,
+          metalness: 0.2,
           transparent: true,
           opacity: 0.72,
           side: THREE.DoubleSide,
           wireframe: isWireframe
         });
         const pts = [];
-        for (let i = 0; i <= 20; i++) {
-          const t = i / 20;
-          const x = t * 2.1;
-          const r = Math.sqrt(x) * 1.45 + 0.04;
-          pts.push(new THREE.Vector2(r, x - 0.85));
+        for (let i = 0; i <= 24; i++) {
+          const t = i / 24;
+          const x = t * 2.2;
+          const r = Math.sqrt(x) * 1.5 + 0.04;
+          pts.push(new THREE.Vector2(r, x - 0.9));
         }
-        const latheGeo = new THREE.LatheGeometry(pts, 36);
+        const latheGeo = new THREE.LatheGeometry(pts, 42);
         latheGeo.rotateZ(-Math.PI / 2);
         const surfaceGroup = new THREE.Group();
         surfaceGroup.add(new THREE.Mesh(latheGeo, matSurface));
-        addModelPart(surfaceGroup, new THREE.Vector3(0.9, 0.4, 0), matSurface);
+        addModelPart(surfaceGroup, new THREE.Vector3(0.95, 0.4, 0), matSurface);
 
         const matFocus = new THREE.MeshStandardMaterial({
           color: 0xf59e0b,
-          roughness: 0.3,
-          emissive: 0x78350f,
-          emissiveIntensity: 0.35,
+          roughness: 0.25,
+          emissive: 0x92400e,
+          emissiveIntensity: 0.45,
           wireframe: isWireframe
         });
         const focusGroup = new THREE.Group();
-        const focusSphere = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 24), matFocus);
+        const focusSphere = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 24), matFocus);
         focusSphere.position.set(1.15, 0, 0);
-        focusGroup.add(focusSphere);
+        const haloRing = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.018, 12, 36), matFocus);
+        haloRing.position.set(1.15, 0, 0);
+        haloRing.rotation.y = Math.PI / 3;
+        focusGroup.add(focusSphere, haloRing);
         addModelPart(focusGroup, new THREE.Vector3(0.4, 1.25, 0.5), matFocus);
 
         const matAxis = new THREE.MeshStandardMaterial({
           color: 0xa78bfa,
-          roughness: 0.35,
+          roughness: 0.3,
           wireframe: isWireframe
         });
         const axisGroup = new THREE.Group();
-        const axisRod = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 4.4, 16), matAxis);
+        const axisRod = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 4.6, 16), matAxis);
         axisRod.rotation.z = Math.PI / 2;
         axisGroup.add(axisRod);
         addModelPart(axisGroup, new THREE.Vector3(-0.7, -1.0, -0.4), matAxis);
       } else if (key === "chemistry") {
         const matNucleus = new THREE.MeshStandardMaterial({
           color: 0xf59e0b,
-          roughness: 0.3,
+          roughness: 0.25,
           wireframe: isWireframe
         });
         const nucleusGroup = new THREE.Group();
-        const offsets = [[0, 0, 0], [0.2, 0.12, 0.14], [-0.2, 0.12, -0.12], [0.1, -0.18, 0.16], [-0.14, -0.14, -0.16]];
+        const offsets = [[0, 0, 0], [0.22, 0.14, 0.14], [-0.22, 0.14, -0.14], [0.12, -0.18, 0.16], [-0.16, -0.16, -0.16], [0, 0.24, -0.08]];
         offsets.forEach((o, idx) => {
           const m = new THREE.Mesh(
-            new THREE.SphereGeometry(0.17, 20, 20),
-            idx % 2 === 0 ? matNucleus : new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.35, wireframe: isWireframe })
+            new THREE.SphereGeometry(0.18, 20, 20),
+            idx % 2 === 0 ? matNucleus : new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3, wireframe: isWireframe })
           );
           m.position.set(o[0], o[1], o[2]);
           nucleusGroup.add(m);
@@ -794,22 +802,24 @@
           wireframe: isWireframe
         });
         const orbitsGroup = new THREE.Group();
-        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.025, 16, 64), matOrbits);
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.022, 16, 64), matOrbits);
         ring1.rotation.x = Math.PI / 3;
-        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.025, 16, 72), matOrbits);
+        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.022, 16, 72), matOrbits);
         ring2.rotation.set(Math.PI / 4, Math.PI / 6, 0);
-        orbitsGroup.add(ring1, ring2);
+        const ring3 = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.02, 16, 80), matOrbits);
+        ring3.rotation.set(-Math.PI / 5, Math.PI / 3, 0);
+        orbitsGroup.add(ring1, ring2, ring3);
         addModelPart(orbitsGroup, new THREE.Vector3(0, 1.1, 0), matOrbits);
 
         const matElectrons = new THREE.MeshStandardMaterial({
           color: 0x34d399,
           emissive: 0x065f46,
-          emissiveIntensity: 0.4,
+          emissiveIntensity: 0.45,
           wireframe: isWireframe
         });
         const electronsGroup = new THREE.Group();
-        [[1.15, 0.35, 0.35], [-1.7, 0.5, 0.4], [1.4, -0.8, -0.5], [-0.9, -0.9, 0.6]].forEach((p) => {
-          const e = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), matElectrons);
+        [[1.05, 0.25, 0.3], [-1.45, 0.45, 0.4], [1.85, -0.65, -0.5], [-1.1, -0.85, 0.6], [0.6, 1.4, -0.7]].forEach((p) => {
+          const e = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 16), matElectrons);
           e.position.set(p[0], p[1], p[2]);
           electronsGroup.add(e);
         });
@@ -817,42 +827,42 @@
       } else if (key === "physics") {
         const matCoils = new THREE.MeshStandardMaterial({
           color: 0xf59e0b,
-          roughness: 0.3,
-          metalness: 0.2,
+          roughness: 0.28,
+          metalness: 0.25,
           wireframe: isWireframe
         });
         const coilsGroup = new THREE.Group();
-        for (let i = -5; i <= 5; i++) {
-          const loop = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.055, 14, 36), matCoils);
+        for (let i = -6; i <= 6; i++) {
+          const loop = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.055, 14, 36), matCoils);
           loop.rotation.y = Math.PI / 2;
-          loop.position.x = i * 0.26;
+          loop.position.x = i * 0.24;
           coilsGroup.add(loop);
         }
         addModelPart(coilsGroup, new THREE.Vector3(0, 0.9, 0), matCoils);
 
         const matAxisField = new THREE.MeshStandardMaterial({
           color: 0x38bdf8,
-          roughness: 0.3,
+          roughness: 0.25,
           wireframe: isWireframe
         });
         const axisGroup = new THREE.Group();
-        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 4.6, 16), matAxisField);
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 4.8, 16), matAxisField);
         rod.rotation.z = Math.PI / 2;
-        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.5, 20), matAxisField);
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.52, 20), matAxisField);
         cone.rotation.z = -Math.PI / 2;
-        cone.position.x = 2.4;
+        cone.position.x = 2.55;
         axisGroup.add(rod, cone);
         addModelPart(axisGroup, new THREE.Vector3(0, -1.0, 0), matAxisField);
 
         const matOuterField = new THREE.MeshStandardMaterial({
           color: 0xa78bfa,
-          roughness: 0.3,
+          roughness: 0.28,
           wireframe: isWireframe
         });
         const outerGroup = new THREE.Group();
-        const outerLoop1 = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.02, 14, 60), matOuterField);
+        const outerLoop1 = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.022, 14, 64), matOuterField);
         outerLoop1.rotation.y = Math.PI / 2;
-        const outerLoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.02, 14, 60), matOuterField);
+        const outerLoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.82, 0.022, 14, 64), matOuterField);
         outerLoop2.rotation.y = Math.PI / 2;
         outerGroup.add(outerLoop1, outerLoop2);
         addModelPart(outerGroup, new THREE.Vector3(0, 0, 1.1), matOuterField);
@@ -860,32 +870,38 @@
         const matMembrane = new THREE.MeshStandardMaterial({
           color: 0x34d399,
           transparent: true,
-          opacity: 0.32,
-          roughness: 0.3,
+          opacity: 0.3,
+          roughness: 0.25,
           wireframe: isWireframe
         });
         const membraneGroup = new THREE.Group();
-        membraneGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.65, 28, 28), matMembrane));
-        addModelPart(membraneGroup, new THREE.Vector3(0.8, 0.4, 0), matMembrane);
+        membraneGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.7, 32, 32), matMembrane));
+        addModelPart(membraneGroup, new THREE.Vector3(0.85, 0.4, 0), matMembrane);
 
         const matNucleus = new THREE.MeshStandardMaterial({
           color: 0xa78bfa,
-          roughness: 0.3,
+          roughness: 0.25,
           wireframe: isWireframe
         });
         const nucleusGroup = new THREE.Group();
-        nucleusGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.58, 24, 24), matNucleus));
-        addModelPart(nucleusGroup, new THREE.Vector3(-0.7, 1.0, 0.4), matNucleus);
+        const nucMain = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 24), matNucleus);
+        const nucleolus = new THREE.Mesh(
+          new THREE.SphereGeometry(0.2, 16, 16),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25, wireframe: isWireframe })
+        );
+        nucleolus.position.set(0.18, 0.14, 0.14);
+        nucleusGroup.add(nucMain, nucleolus);
+        addModelPart(nucleusGroup, new THREE.Vector3(-0.75, 1.0, 0.4), matNucleus);
 
         const matOrganelles = new THREE.MeshStandardMaterial({
           color: 0xf59e0b,
-          roughness: 0.35,
+          roughness: 0.3,
           wireframe: isWireframe
         });
         const orgGroup = new THREE.Group();
-        [[-0.75, 0.35, 0.65], [0.85, -0.3, 0.55], [0.25, 0.75, -0.7], [-0.4, -0.75, -0.5]].forEach((p, i) => {
+        [[-0.8, 0.35, 0.65], [0.88, -0.3, 0.55], [0.25, 0.78, -0.72], [-0.4, -0.78, -0.52], [0.65, 0.55, 0.55]].forEach((p, i) => {
           const o = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), matOrganelles);
-          o.scale.set(1.45, 0.85, 0.85);
+          o.scale.set(1.5, 0.85, 0.85);
           o.position.set(p[0], p[1], p[2]);
           if (i % 2 === 1) o.rotation.z = 0.6;
           orgGroup.add(o);
@@ -912,7 +928,7 @@
         if (i === idx) {
           btn.className = "px-3 py-1.5 rounded-xl bg-[#38bdf8] text-[#0f172a] text-xs font-extrabold transition flex items-center gap-1.5";
         } else {
-          btn.className = "px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition flex items-center gap-1.5";
+          btn.className = "px-3 py-1.5 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition flex items-center gap-1.5";
         }
       });
 
@@ -939,7 +955,7 @@
         const isActive = selectedPartIndex === idx;
         btn.className = isActive
           ? "px-3 py-1.5 rounded-xl bg-[#38bdf8] text-[#0f172a] text-xs font-extrabold transition flex items-center gap-1.5"
-          : "px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition flex items-center gap-1.5";
+          : "px-3 py-1.5 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition flex items-center gap-1.5";
         btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${part.color}"></span><span>${part.name}</span>`;
         container.appendChild(btn);
       });
@@ -961,7 +977,7 @@
       lawsUl.innerHTML = "";
       cat.laws.forEach((law, idx) => {
         const li = document.createElement("li");
-        li.className = "rounded-xl bg-[#0f172a] border border-[#334155] p-3 text-xs sm:text-sm text-slate-200 leading-relaxed flex items-start gap-2.5";
+        li.className = "rounded-xl bg-[#070c17]/80 border border-[#334155] p-3 text-xs sm:text-sm text-slate-200 leading-relaxed flex items-start gap-2.5";
         li.innerHTML = `<span class="w-5 h-5 rounded-full bg-[#38bdf8]/15 text-[#38bdf8] font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span><span>${law}</span>`;
         lawsUl.appendChild(li);
       });
@@ -971,7 +987,7 @@
       cat.parts.forEach((part, idx) => {
         const card = document.createElement("div");
         card.onclick = () => selectPart(idx);
-        card.className = "rounded-xl bg-[#0f172a] hover:bg-slate-800/80 border border-[#334155] hover:border-[#38bdf8]/60 p-3 cursor-pointer transition space-y-1";
+        card.className = "rounded-xl bg-[#070c17]/80 hover:bg-slate-800/80 border border-[#334155] hover:border-[#38bdf8]/60 p-3 cursor-pointer transition space-y-1";
         card.innerHTML = `
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${part.color}"></span>
@@ -1016,10 +1032,20 @@
       if (isWireframe) {
         btn.className = "py-2 px-3 rounded-xl bg-[#38bdf8]/20 border border-[#38bdf8] text-[#38bdf8] text-xs font-extrabold transition";
       } else {
-        btn.className = "py-2 px-3 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition";
+        btn.className = "py-2 px-3 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition";
       }
       buildThreeModel(currentSubjectKey);
       if (selectedPartIndex !== null) selectPart(selectedPartIndex);
+    }
+
+    function toggleAutoRotate() {
+      autoRotateEnabled = !autoRotateEnabled;
+      const btn = document.getElementById("auto-rotate-btn");
+      if (autoRotateEnabled) {
+        btn.className = "px-3 py-1.5 rounded-xl bg-[#38bdf8]/15 border border-[#38bdf8]/40 text-[#38bdf8] text-xs font-bold transition";
+      } else {
+        btn.className = "px-3 py-1.5 rounded-xl bg-[#070c17] hover:bg-slate-800 border border-[#334155] text-slate-300 text-xs font-bold transition";
+      }
     }
 
     function adjustZoom(delta) {
@@ -1039,7 +1065,6 @@
       clearSelectedPart();
     }
 
-    // دوران باللمس والماوس + تكبير/تصغير بإصبعين أو عجلة الماوس
     let isPointerDown = false;
     let lastX = 0;
     let lastY = 0;
@@ -1103,7 +1128,6 @@
 
     window.addEventListener("resize", resizeThreeViewport);
 
-    // حفظ واسترجاع الدروس المحفوظة
     function getSavedLessons() {
       try {
         return JSON.parse(localStorage.getItem(SAVED_STORAGE_KEY) || "[]");
@@ -1163,7 +1187,7 @@
       const list = getSavedLessons();
       if (!list.length) {
         container.innerHTML = `
-          <div class="rounded-2xl bg-[#0f172a] border border-[#334155] p-6 text-center space-y-2">
+          <div class="rounded-2xl bg-[#070c17]/80 border border-[#334155] p-6 text-center space-y-2">
             <div class="text-2xl">📭</div>
             <div class="text-sm font-bold text-slate-200">لا توجد دروس محفوظة بعد</div>
             <p class="text-xs text-slate-400">اضغط على زر "حفظ الدرس" داخل الاستوديو لحفظ الدروس والمجسمات هنا.</p>
@@ -1175,7 +1199,7 @@
       container.innerHTML = "";
       list.forEach((item) => {
         const card = document.createElement("div");
-        card.className = "rounded-2xl bg-[#0f172a] border border-[#334155] p-3.5 flex items-center justify-between gap-3 flex-wrap";
+        card.className = "rounded-2xl bg-[#070c17]/80 border border-[#334155] p-3.5 flex items-center justify-between gap-3 flex-wrap";
         card.innerHTML = `
           <div class="min-w-0 space-y-1">
             <div class="flex items-center gap-2 flex-wrap">
@@ -1207,13 +1231,12 @@
 
     function animateScene() {
       requestAnimationFrame(animateScene);
-      if (!isPointerDown) {
+      if (!isPointerDown && autoRotateEnabled) {
         modelRoot.rotation.y += 0.0045;
       }
       renderer.render(scene, camera);
     }
 
-    // تهيئة أولية
     applyLesson("math", SUBJECT_CATALOG.math.defaultTitle, "تحليل سندك الذكي");
     updateSavedBadge();
     renderSavedLessonsList();
