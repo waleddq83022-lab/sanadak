@@ -290,7 +290,7 @@
               id="auto-rotate-btn"
               type="button"
               onclick="toggleAutoRotate()"
-              class="px-3 py-1.5 rounded-xl bg-[#070c17] hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition"
+              class="px-3 py-1.5 rounded-xl bg-[#38bdf8]/15 border border-[#38bdf8]/40 text-[#38bdf8] text-xs font-bold transition"
             >
               🔄 دوران تلقائي
             </button>
@@ -437,810 +437,869 @@
   </div>
 
   <script>
-    const SAVED_STORAGE_KEY = "sanadak_library_v2";
+    (function () {
+      const SAVED_STORAGE_KEY = "sanadak_library_v2";
 
-    const SUBJECT_CATALOG = {
-      math: {
-        key: "math",
-        subjectName: "الرياضيات",
-        defaultTitle: "القطع المكافئ في الرياضيات",
-        summary: "القطع المكافئ هو محل هندسي لمجموعة نقاط المستوي التي يتساوى بعدها عن نقطة ثابتة تُسمى المحرق (F) وعن مستقيم ثابت يُسمى الدليل. يوضح المجسم ثلاثي الأبعاد شكل السطح المكافئ وعلاقته بالمحور والمحرق.",
-        laws: [
-          "تعريف القطع المكافئ: لكل نقطة M من القطع فإن MF = d(M, Δ) حيث F المحرق و Δ الدليل.",
-          "المعادلة القياسية لقطع ذروته في المبدأ ومحوره (Ox): y² = 2px مع p > 0، والمحرق F(p/2, 0).",
-          "كل شعاع موازٍ لمحور التناظر ينعكس عن السطح المكافئ ماراً بالمحرق، وهي الخاصية العاكسة للقطع."
-        ],
-        parts: [
-          {
-            name: "السطح المكافئ",
-            color: "#38bdf8",
-            desc: "يمثل المنحنى المكافئ الممتد في الفراغ ويحدد اتجاه فتحة القطع وتماثله حول المحور."
-          },
-          {
-            name: "المحرق (F)",
-            color: "#f59e0b",
-            desc: "النقطة الثابتة الداخلية التي تتمركز عندها الخصائص الهندسية والانعكاسية للقطع المكافئ."
-          },
-          {
-            name: "محور التناظر",
-            color: "#a78bfa",
-            desc: "المستقيم الذي يقسم القطع المكافئ إلى فرعين متناظرين تماماً ويمر بالذروة والمحرق."
-          }
-        ]
-      },
-      chemistry: {
-        key: "chemistry",
-        subjectName: "الكيمياء",
-        defaultTitle: "الذرة والمدارات في الكيمياء",
-        summary: "تتكوّن الذرة من نواة مركزية كثيفة موجبة الشحنة تضم البروتونات والنيوترونات، وتدور حولها الإلكترونات سالبة الشحنة في مدارات وسويات طاقة تحدد السلوك الكيميائي للعنصر.",
-        laws: [
-          "العدد الذري Z يساوي عدد البروتونات في النواة (ويساوي عدد الإلكترونات في الذرة المعتدلة).",
-          "العدد الكتلي A يساوي مجموع عدد البروتونات والنيوترونات: A = Z + N.",
-          "تتوزع الإلكترونات في سويات الطاقة وفق قواعد الاستقرار والتشبع، وتحدد إلكترونات التكافؤ الروابط الكيميائية."
-        ],
-        parts: [
-          {
-            name: "النواة المركزية",
-            color: "#f59e0b",
-            desc: "تتركز فيها معظم كتلة الذرة وتحتوي على البروتونات الموجبة والنيوترونات المعتدلة."
-          },
-          {
-            name: "المدارات الإلكترونية",
-            color: "#38bdf8",
-            desc: "المسارات الفراغية التي تنتظم فيها الإلكترونات حول النواة باختلاف سويات الطاقة."
-          },
-          {
-            name: "الإلكترونات",
-            color: "#34d399",
-            desc: "جسيمات سالبة الشحنة وشديدة الخفة تتحرك في المدارات وتشارك في التفاعلات الكيميائية."
-          }
-        ]
-      },
-      physics: {
-        key: "physics",
-        subjectName: "الفيزياء",
-        defaultTitle: "الملف اللولبي والحقل في الفيزياء",
-        summary: "عند مرور تيار كهربائي في ملف لولبي (وشيعة) يتولد حقل مغناطيسي يتركز داخل الملف ويكون منتظماً تقريباً وموازياً لمحوره، بينما تنغلق خطوط الحقل خارجاً بين القطبين.",
-        laws: [
-          "شدة الحقل المغناطيسي داخل ملف لولبي طويل: B = μ₀ · n · I حيث n عدد اللفات في وحدة الطول و I شدة التيار.",
-          "يتحدد اتجاه الحقل المغناطيسي داخل الملف بقاعدة اليد اليمنى (أصابع اليد مع التيار والإبهام يشير نحو الشمال المغناطيسي).",
-          "تزداد شدة الحقل بزيادة عدد اللفات لوحدة الطول أو زيادة شدة التيار الكهربائي المار."
-        ],
-        parts: [
-          {
-            name: "لفات الوشيعة",
-            color: "#f59e0b",
-            desc: "الحلقات السلكية المتجاورة التي يمر فيها التيار الكهربائي لتوليد الحقل المغناطيسي."
-          },
-          {
-            name: "محور الحقل المغناطيسي",
-            color: "#38bdf8",
-            desc: "الخط المركزي الذي يمر عبر قلب الملف ويوضح استقامة وانتظام الحقل في الداخل."
-          },
-          {
-            name: "حلقات الحقل الخارجي",
-            color: "#a78bfa",
-            desc: "تمثل مسارات خطوط الحقل المغناطيسي الملتفة حول الملف من قطبه الشمالي إلى الجنوبي."
-          }
-        ]
-      },
-      biology: {
-        key: "biology",
-        subjectName: "العلوم",
-        defaultTitle: "الخلية في العلوم",
-        summary: "الخلية هي الوحدة البنائية والوظيفية الأساسية في الكائنات الحية، يحيط بها غشاء خلوي منظم ويحتوي داخلها على الهيولى والنواة والعضيات المتخصصة بإتمام الوظائف الحيوية.",
-        laws: [
-          "كل خلية تنشأ عن انقسام خلية سابقة وتحتوي على المادة الوراثية اللازمة لتنظيم نشاطها.",
-          "يؤدي الغشاء الخلوي دوراً انتقائياً في تبادل المواد بين الخلية والوسط الخارجي.",
-          "تتكامل وظائف العضيات داخل الهيولى لضمان إنتاج الطاقة وبناء البروتينات واستمرار الحياة."
-        ],
-        parts: [
-          {
-            name: "الغشاء الخلوي",
-            color: "#34d399",
-            desc: "الغلاف الخارجي للخلية الذي يحمي مكوناتها وينظم مرور المواد منها وإليها."
-          },
-          {
-            name: "النواة",
-            color: "#a78bfa",
-            desc: "مركز التحكم والضبط في الخلية لاحتوائها على المعلومات الوراثية المنظمة للعمليات الحيوية."
-          },
-          {
-            name: "العضيات الخلوية",
-            color: "#f59e0b",
-            desc: "البنى الداخلية الموزعة في الهيولى التي تنفذ المهام الاستقلابية والوظيفية المتنوعة."
-          }
-        ]
-      }
-    };
-
-    let currentSubjectKey = "math";
-    let currentLessonTitle = SUBJECT_CATALOG.math.defaultTitle;
-    let currentPhotoDataUrl = "";
-    let currentPhotoName = "";
-    let selectedPartIndex = null;
-    let explodeRatio = 0;
-    let isWireframe = false;
-    let autoRotateEnabled = true;
-
-    const viewportEl = document.getElementById("three-viewport");
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, Math.max(1, viewportEl.clientWidth) / Math.max(1, viewportEl.clientHeight), 0.1, 100);
-    let cameraDistance = 6.2;
-    camera.position.set(0, 1.6, cameraDistance);
-    camera.lookAt(0, 0, 0);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(Math.max(1, viewportEl.clientWidth), Math.max(1, viewportEl.clientHeight));
-    viewportEl.appendChild(renderer.domElement);
-
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
-    scene.add(ambientLight);
-    const keyLight = new THREE.DirectionalLight(0x7dd3fc, 1.25);
-    keyLight.position.set(4, 6, 5);
-    scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight(0xf59e0b, 0.5);
-    fillLight.position.set(-4, -3, -4);
-    scene.add(fillLight);
-
-    const gridHelper = new THREE.GridHelper(7.5, 14, 0x1e3a8a, 0x1e293b);
-    gridHelper.position.y = -2.0;
-    scene.add(gridHelper);
-
-    const modelRoot = new THREE.Group();
-    scene.add(modelRoot);
-
-    let partGroups = [];
-    let partExplodeDirs = [];
-    let partMaterials = [];
-
-    function handleIconError() {
-      const img = document.getElementById("app-icon-img");
-      const fallback = document.getElementById("app-icon-fallback");
-      if (img) img.classList.add("hidden");
-      if (fallback) fallback.classList.remove("hidden");
-    }
-
-    function showBanner(msg) {
-      const banner = document.getElementById("ui-banner");
-      const textEl = document.getElementById("ui-banner-text");
-      textEl.textContent = msg;
-      banner.classList.remove("hidden");
-    }
-
-    function hideBanner() {
-      document.getElementById("ui-banner").classList.add("hidden");
-    }
-
-    function switchTab(tabName) {
-      const studioTab = document.getElementById("tab-studio");
-      const savedTab = document.getElementById("tab-saved");
-      const navStudio = document.getElementById("nav-btn-studio");
-      const navSaved = document.getElementById("nav-btn-saved");
-
-      if (tabName === "saved") {
-        studioTab.classList.add("hidden");
-        savedTab.classList.remove("hidden");
-        navSaved.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-[#38bdf8] text-[#0f172a] flex items-center justify-center gap-2";
-        navStudio.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white flex items-center justify-center gap-2";
-        renderSavedLessonsList();
-        return;
-      }
-
-      savedTab.classList.add("hidden");
-      studioTab.classList.remove("hidden");
-      navStudio.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-[#38bdf8] text-[#0f172a] flex items-center justify-center gap-2";
-      navSaved.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white flex items-center justify-center gap-2";
-      resizeThreeViewport();
-    }
-
-    function handlePhotoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      currentPhotoName = file.name || "صورة الدرس";
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        currentPhotoDataUrl = e.target.result;
-        document.getElementById("photo-preview-img").src = currentPhotoDataUrl;
-        document.getElementById("photo-file-label").textContent = currentPhotoName;
-        document.getElementById("photo-preview-box").classList.remove("hidden");
-        showBanner("تم إرفاق صورة الدرس بنجاح. يمكنك الآن الضغط على زر التحليل وتوليد المجسم 3D.");
+      const SUBJECT_CATALOG = {
+        math: {
+          key: "math",
+          subjectName: "الرياضيات",
+          defaultTitle: "القطع المكافئ في الرياضيات",
+          summary: "القطع المكافئ هو محل هندسي لمجموعة نقاط المستوي التي يتساوى بعدها عن نقطة ثابتة تُسمى المحرق (F) وعن مستقيم ثابت يُسمى الدليل. يوضح المجسم ثلاثي الأبعاد شكل السطح المكافئ وعلاقته بالمحور والمحرق.",
+          laws: [
+            "تعريف القطع المكافئ: لكل نقطة M من القطع فإن MF = d(M, Δ) حيث F المحرق و Δ الدليل.",
+            "المعادلة القياسية لقطع ذروته في المبدأ ومحوره (Ox): y² = 2px مع p > 0، والمحرق F(p/2, 0).",
+            "كل شعاع موازٍ لمحور التناظر ينعكس عن السطح المكافئ ماراً بالمحرق، وهي الخاصية العاكسة للقطع."
+          ],
+          parts: [
+            {
+              name: "السطح المكافئ",
+              color: "#38bdf8",
+              desc: "يمثل المنحنى المكافئ الممتد في الفراغ ويحدد اتجاه فتحة القطع وتماثله حول المحور."
+            },
+            {
+              name: "المحرق (F)",
+              color: "#f59e0b",
+              desc: "النقطة الثابتة الداخلية التي تتمركز عندها الخصائص الهندسية والانعكاسية للقطع المكافئ."
+            },
+            {
+              name: "محور التناظر",
+              color: "#a78bfa",
+              desc: "المستقيم الذي يقسم القطع المكافئ إلى فرعين متناظرين تماماً ويمر بالذروة والمحرق."
+            }
+          ]
+        },
+        chemistry: {
+          key: "chemistry",
+          subjectName: "الكيمياء",
+          defaultTitle: "الذرة والمدارات في الكيمياء",
+          summary: "تتكوّن الذرة من نواة مركزية كثيفة موجبة الشحنة تضم البروتونات والنيوترونات، وتدور حولها الإلكترونات سالبة الشحنة في مدارات وسويات طاقة تحدد السلوك الكيميائي للعنصر.",
+          laws: [
+            "العدد الذري Z يساوي عدد البروتونات في النواة (ويساوي عدد الإلكترونات في الذرة المعتدلة).",
+            "العدد الكتلي A يساوي مجموع عدد البروتونات والنيوترونات: A = Z + N.",
+            "تتوزع الإلكترونات في سويات الطاقة وفق قواعد الاستقرار والتشبع، وتحدد إلكترونات التكافؤ الروابط الكيميائية."
+          ],
+          parts: [
+            {
+              name: "النواة المركزية",
+              color: "#f59e0b",
+              desc: "تتركز فيها معظم كتلة الذرة وتحتوي على البروتونات الموجبة والنيوترونات المعتدلة."
+            },
+            {
+              name: "المدارات الإلكترونية",
+              color: "#38bdf8",
+              desc: "المسارات الفراغية التي تنتظم فيها الإلكترونات حول النواة باختلاف سويات الطاقة."
+            },
+            {
+              name: "الإلكترونات",
+              color: "#34d399",
+              desc: "جسيمات سالبة الشحنة وشديدة الخفة تتحرك في المدارات وتشارك في التفاعلات الكيميائية."
+            }
+          ]
+        },
+        physics: {
+          key: "physics",
+          subjectName: "الفيزياء",
+          defaultTitle: "الملف اللولبي والحقل في الفيزياء",
+          summary: "عند مرور تيار كهربائي في ملف لولبي (وشيعة) يتولد حقل مغناطيسي يتركز داخل الملف ويكون منتظماً تقريباً وموازياً لمحوره، بينما تنغلق خطوط الحقل خارجاً بين القطبين.",
+          laws: [
+            "شدة الحقل المغناطيسي داخل ملف لولبي طويل: B = μ₀ · n · I حيث n عدد اللفات في وحدة الطول و I شدة التيار.",
+            "يتحدد اتجاه الحقل المغناطيسي داخل الملف بقاعدة اليد اليمنى (أصابع اليد مع التيار والإبهام يشير نحو الشمال المغناطيسي).",
+            "تزداد شدة الحقل بزيادة عدد اللفات لوحدة الطول أو زيادة شدة التيار الكهربائي المار."
+          ],
+          parts: [
+            {
+              name: "لفات الوشيعة",
+              color: "#f59e0b",
+              desc: "الحلقات السلكية المتجاورة التي يمر فيها التيار الكهربائي لتوليد الحقل المغناطيسي."
+            },
+            {
+              name: "محور الحقل المغناطيسي",
+              color: "#38bdf8",
+              desc: "الخط المركزي الذي يمر عبر قلب الملف ويوضح استقامة وانتظام الحقل في الداخل."
+            },
+            {
+              name: "حلقات الحقل الخارجي",
+              color: "#a78bfa",
+              desc: "تمثل مسارات خطوط الحقل المغناطيسي الملتفة حول الملف من قطبه الشمالي إلى الجنوبي."
+            }
+          ]
+        },
+        biology: {
+          key: "biology",
+          subjectName: "العلوم",
+          defaultTitle: "الخلية في العلوم",
+          summary: "الخلية هي الوحدة البنائية والوظيفية الأساسية في الكائنات الحية، يحيط بها غشاء خلوي منظم ويحتوي داخلها على الهيولى والنواة والعضيات المتخصصة بإتمام الوظائف الحيوية.",
+          laws: [
+            "كل خلية تنشأ عن انقسام خلية سابقة وتحتوي على المادة الوراثية اللازمة لتنظيم نشاطها.",
+            "يؤدي الغشاء الخلوي دوراً انتقائياً في تبادل المواد بين الخلية والوسط الخارجي.",
+            "تتكامل وظائف العضيات داخل الهيولى لضمان إنتاج الطاقة وبناء البروتينات واستمرار الحياة."
+          ],
+          parts: [
+            {
+              name: "الغشاء الخلوي",
+              color: "#34d399",
+              desc: "الغلاف الخارجي للخلية الذي يحمي مكوناتها وينظم مرور المواد منها وإليها."
+            },
+            {
+              name: "النواة",
+              color: "#a78bfa",
+              desc: "مركز التحكم والضبط في الخلية لاحتوائها على المعلومات الوراثية المنظمة للعمليات الحيوية."
+            },
+            {
+              name: "العضيات الخلوية",
+              color: "#f59e0b",
+              desc: "البنى الداخلية الموزعة في الهيولى التي تنفذ المهام الاستقلابية والوظيفية المتنوعة."
+            }
+          ]
+        }
       };
-      reader.readAsDataURL(file);
-    }
 
-    function clearPhotoUpload() {
-      currentPhotoDataUrl = "";
-      currentPhotoName = "";
-      const input = document.getElementById("lesson-photo-input");
-      if (input) input.value = "";
-      document.getElementById("photo-preview-img").src = "";
-      document.getElementById("photo-preview-box").classList.add("hidden");
-    }
+      let currentSubjectKey = "math";
+      let currentLessonTitle = SUBJECT_CATALOG.math.defaultTitle;
+      let currentPhotoDataUrl = "";
+      let currentPhotoName = "";
+      let selectedPartIndex = null;
+      let explodeRatio = 0;
+      let isWireframe = false;
+      let autoRotateEnabled = true;
 
-    function selectPreset(key) {
-      const item = SUBJECT_CATALOG[key];
-      if (!item) return;
-      document.getElementById("lesson-text-input").value = item.defaultTitle;
-      applyLesson(key, item.defaultTitle, "قالب جاهز");
-    }
+      let scene = null;
+      let camera = null;
+      let renderer = null;
+      let modelRoot = null;
+      let cameraDistance = 6.2;
+      let partGroups = [];
+      let partExplodeDirs = [];
+      let isPointerDown = false;
+      let lastX = 0;
+      let lastY = 0;
+      let pinchStartDist = null;
+      let threeReady = false;
 
-    function detectSubjectFromInput(text) {
-      const t = (text || "").toLowerCase();
-      if (t.includes("مكافئ") || t.includes("محرق") || t.includes("دليل") || t.includes("مماس") || t.includes("هندسة") || t.includes("parabola")) {
-        return "math";
-      }
-      if (t.includes("ذرة") || t.includes("مدار") || t.includes("إلكترون") || t.includes("نواة") || t.includes("كيمياء") || t.includes("atom")) {
-        return "chemistry";
-      }
-      if (t.includes("لولب") || t.includes("وشيعة") || t.includes("مغناطيس") || t.includes("حقل") || t.includes("فيزياء") || t.includes("solenoid")) {
-        return "physics";
-      }
-      if (t.includes("خلية") || t.includes("هيولى") || t.includes("عضي") || t.includes("غشاء") || t.includes("علوم") || t.includes("cell")) {
-        return "biology";
-      }
-      return currentSubjectKey;
-    }
+      function initThreeScene() {
+        const viewportEl = document.getElementById("three-viewport");
+        if (!viewportEl || typeof THREE === "undefined") return;
 
-    function runAnalysisAnd3D() {
-      const rawText = document.getElementById("lesson-text-input").value.trim();
-      if (!rawText && !currentPhotoDataUrl) {
-        showBanner("يرجى كتابة عنوان الدرس أو وصف الرسمة أو إرفاق صورة أولاً.");
-        return;
-      }
+        const w = Math.max(1, viewportEl.clientWidth);
+        const h = Math.max(1, viewportEl.clientHeight);
 
-      const detectedKey = detectSubjectFromInput(rawText);
-      const chosenTitle = rawText || (currentPhotoName ? `درس من صورة: ${currentPhotoName}` : SUBJECT_CATALOG[detectedKey].defaultTitle);
-      const badgeLabel = currentPhotoDataUrl && rawText
-        ? "تحليل نص وصورة"
-        : currentPhotoDataUrl
-        ? "تحليل صورة الدرس"
-        : "تحليل نص الدرس";
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+        camera.position.set(0, 1.6, cameraDistance);
+        camera.lookAt(0, 0, 0);
 
-      const loadingBox = document.getElementById("loading-box");
-      loadingBox.classList.remove("hidden");
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        viewportEl.innerHTML = "";
+        viewportEl.appendChild(renderer.domElement);
 
-      setTimeout(() => {
-        loadingBox.classList.add("hidden");
-        applyLesson(detectedKey, chosenTitle, badgeLabel);
-        showBanner(`تم تحليل "${chosenTitle}" وتحديث المجسم ثلاثي الأبعاد.`);
-      }, 300);
-    }
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+        scene.add(ambientLight);
+        const keyLight = new THREE.DirectionalLight(0x7dd3fc, 1.25);
+        keyLight.position.set(4, 6, 5);
+        scene.add(keyLight);
+        const fillLight = new THREE.DirectionalLight(0xf59e0b, 0.5);
+        fillLight.position.set(-4, -3, -4);
+        scene.add(fillLight);
 
-    function clearModelParts() {
-      while (modelRoot.children.length > 0) {
-        modelRoot.remove(modelRoot.children[0]);
-      }
-      partGroups = [];
-      partExplodeDirs = [];
-      partMaterials = [];
-      selectedPartIndex = null;
-      document.getElementById("part-info-card").classList.add("hidden");
-    }
+        const gridHelper = new THREE.GridHelper(7.5, 14, 0x1e3a8a, 0x1e293b);
+        gridHelper.position.y = -2.0;
+        scene.add(gridHelper);
 
-    function addModelPart(group, explodeVec, mat) {
-      modelRoot.add(group);
-      partGroups.push(group);
-      partExplodeDirs.push(explodeVec);
-      partMaterials.push(mat);
-    }
+        modelRoot = new THREE.Group();
+        scene.add(modelRoot);
 
-    function buildThreeModel(key) {
-      clearModelParts();
-
-      if (key === "math") {
-        const matSurface = new THREE.MeshStandardMaterial({
-          color: 0x38bdf8,
-          roughness: 0.2,
-          metalness: 0.2,
-          transparent: true,
-          opacity: 0.72,
-          side: THREE.DoubleSide,
-          wireframe: isWireframe
+        viewportEl.addEventListener("pointerdown", (e) => {
+          isPointerDown = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
         });
-        const pts = [];
-        for (let i = 0; i <= 24; i++) {
-          const t = i / 24;
-          const x = t * 2.2;
-          const r = Math.sqrt(x) * 1.5 + 0.04;
-          pts.push(new THREE.Vector2(r, x - 0.9));
+
+        window.addEventListener("pointerup", () => {
+          isPointerDown = false;
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          if (!isPointerDown || !modelRoot) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          modelRoot.rotation.y += dx * 0.012;
+          modelRoot.rotation.x = Math.max(-1.25, Math.min(1.25, modelRoot.rotation.x + dy * 0.012));
+        });
+
+        viewportEl.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          adjustZoom(e.deltaY * 0.004);
+        }, { passive: false });
+
+        viewportEl.addEventListener("touchstart", (e) => {
+          if (e.touches.length === 2) {
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            pinchStartDist = Math.hypot(dx, dy);
+          }
+        }, { passive: true });
+
+        viewportEl.addEventListener("touchmove", (e) => {
+          if (e.touches.length === 2 && pinchStartDist) {
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            const dist = Math.hypot(dx, dy);
+            const diff = (pinchStartDist - dist) * 0.015;
+            pinchStartDist = dist;
+            adjustZoom(diff);
+          }
+        }, { passive: true });
+
+        viewportEl.addEventListener("touchend", () => {
+          pinchStartDist = null;
+        });
+
+        threeReady = true;
+        buildThreeModel(currentSubjectKey);
+        animateScene();
+      }
+
+      window.handleIconError = function () {
+        const img = document.getElementById("app-icon-img");
+        const fallback = document.getElementById("app-icon-fallback");
+        if (img) img.classList.add("hidden");
+        if (fallback) fallback.classList.remove("hidden");
+      };
+
+      function showBanner(msg) {
+        const banner = document.getElementById("ui-banner");
+        const textEl = document.getElementById("ui-banner-text");
+        if (textEl) textEl.textContent = msg;
+        if (banner) banner.classList.remove("hidden");
+      }
+
+      window.hideBanner = function () {
+        const banner = document.getElementById("ui-banner");
+        if (banner) banner.classList.add("hidden");
+      };
+
+      window.switchTab = function (tabName) {
+        const studioTab = document.getElementById("tab-studio");
+        const savedTab = document.getElementById("tab-saved");
+        const navStudio = document.getElementById("nav-btn-studio");
+        const navSaved = document.getElementById("nav-btn-saved");
+
+        if (tabName === "saved") {
+          studioTab.classList.add("hidden");
+          savedTab.classList.remove("hidden");
+          navSaved.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-[#38bdf8] text-[#0f172a] flex items-center justify-center gap-2";
+          navStudio.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white flex items-center justify-center gap-2";
+          renderSavedLessonsList();
+          return;
         }
-        const latheGeo = new THREE.LatheGeometry(pts, 42);
-        latheGeo.rotateZ(-Math.PI / 2);
-        const surfaceGroup = new THREE.Group();
-        surfaceGroup.add(new THREE.Mesh(latheGeo, matSurface));
-        addModelPart(surfaceGroup, new THREE.Vector3(0.95, 0.4, 0), matSurface);
 
-        const matFocus = new THREE.MeshStandardMaterial({
-          color: 0xf59e0b,
-          roughness: 0.25,
-          emissive: 0x92400e,
-          emissiveIntensity: 0.45,
-          wireframe: isWireframe
-        });
-        const focusGroup = new THREE.Group();
-        const focusSphere = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 24), matFocus);
-        focusSphere.position.set(1.15, 0, 0);
-        const haloRing = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.018, 12, 36), matFocus);
-        haloRing.position.set(1.15, 0, 0);
-        haloRing.rotation.y = Math.PI / 3;
-        focusGroup.add(focusSphere, haloRing);
-        addModelPart(focusGroup, new THREE.Vector3(0.4, 1.25, 0.5), matFocus);
+        savedTab.classList.add("hidden");
+        studioTab.classList.remove("hidden");
+        navStudio.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-[#38bdf8] text-[#0f172a] flex items-center justify-center gap-2";
+        navSaved.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white flex items-center justify-center gap-2";
+        resizeThreeViewport();
+      };
 
-        const matAxis = new THREE.MeshStandardMaterial({
-          color: 0xa78bfa,
-          roughness: 0.3,
-          wireframe: isWireframe
-        });
-        const axisGroup = new THREE.Group();
-        const axisRod = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 4.6, 16), matAxis);
-        axisRod.rotation.z = Math.PI / 2;
-        axisGroup.add(axisRod);
-        addModelPart(axisGroup, new THREE.Vector3(-0.7, -1.0, -0.4), matAxis);
-      } else if (key === "chemistry") {
-        const matNucleus = new THREE.MeshStandardMaterial({
-          color: 0xf59e0b,
-          roughness: 0.25,
-          wireframe: isWireframe
-        });
-        const nucleusGroup = new THREE.Group();
-        const offsets = [[0, 0, 0], [0.22, 0.14, 0.14], [-0.22, 0.14, -0.14], [0.12, -0.18, 0.16], [-0.16, -0.16, -0.16], [0, 0.24, -0.08]];
-        offsets.forEach((o, idx) => {
-          const m = new THREE.Mesh(
-            new THREE.SphereGeometry(0.18, 20, 20),
-            idx % 2 === 0 ? matNucleus : new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3, wireframe: isWireframe })
-          );
-          m.position.set(o[0], o[1], o[2]);
-          nucleusGroup.add(m);
-        });
-        addModelPart(nucleusGroup, new THREE.Vector3(0, 0, 0), matNucleus);
+      window.handlePhotoUpload = function (event) {
+        const file = event && event.target && event.target.files && event.target.files[0];
+        if (!file) return;
+        currentPhotoName = file.name || "صورة الدرس";
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          currentPhotoDataUrl = e && e.target ? e.target.result : "";
+          const previewImg = document.getElementById("photo-preview-img");
+          const fileLabel = document.getElementById("photo-file-label");
+          const previewBox = document.getElementById("photo-preview-box");
+          if (previewImg) previewImg.src = currentPhotoDataUrl;
+          if (fileLabel) fileLabel.textContent = currentPhotoName;
+          if (previewBox) previewBox.classList.remove("hidden");
+          showBanner("تم تحميل صورة الدرس بنجاح. اكتب عنوان الدرس أو كلمة للمادة أو اضغط التحليل مباشرة.");
+        };
+        reader.readAsDataURL(file);
+      };
 
-        const matOrbits = new THREE.MeshStandardMaterial({
-          color: 0x38bdf8,
-          roughness: 0.25,
-          wireframe: isWireframe
-        });
-        const orbitsGroup = new THREE.Group();
-        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.022, 16, 64), matOrbits);
-        ring1.rotation.x = Math.PI / 3;
-        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.022, 16, 72), matOrbits);
-        ring2.rotation.set(Math.PI / 4, Math.PI / 6, 0);
-        const ring3 = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.02, 16, 80), matOrbits);
-        ring3.rotation.set(-Math.PI / 5, Math.PI / 3, 0);
-        orbitsGroup.add(ring1, ring2, ring3);
-        addModelPart(orbitsGroup, new THREE.Vector3(0, 1.1, 0), matOrbits);
+      window.clearPhotoUpload = function () {
+        currentPhotoDataUrl = "";
+        currentPhotoName = "";
+        const input = document.getElementById("lesson-photo-input");
+        const previewImg = document.getElementById("photo-preview-img");
+        const previewBox = document.getElementById("photo-preview-box");
+        if (input) input.value = "";
+        if (previewImg) previewImg.src = "";
+        if (previewBox) previewBox.classList.add("hidden");
+      };
 
-        const matElectrons = new THREE.MeshStandardMaterial({
-          color: 0x34d399,
-          emissive: 0x065f46,
-          emissiveIntensity: 0.45,
-          wireframe: isWireframe
-        });
-        const electronsGroup = new THREE.Group();
-        [[1.05, 0.25, 0.3], [-1.45, 0.45, 0.4], [1.85, -0.65, -0.5], [-1.1, -0.85, 0.6], [0.6, 1.4, -0.7]].forEach((p) => {
-          const e = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 16), matElectrons);
-          e.position.set(p[0], p[1], p[2]);
-          electronsGroup.add(e);
-        });
-        addModelPart(electronsGroup, new THREE.Vector3(0.7, -1.0, 0.7), matElectrons);
-      } else if (key === "physics") {
-        const matCoils = new THREE.MeshStandardMaterial({
-          color: 0xf59e0b,
-          roughness: 0.28,
-          metalness: 0.25,
-          wireframe: isWireframe
-        });
-        const coilsGroup = new THREE.Group();
-        for (let i = -6; i <= 6; i++) {
-          const loop = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.055, 14, 36), matCoils);
-          loop.rotation.y = Math.PI / 2;
-          loop.position.x = i * 0.24;
-          coilsGroup.add(loop);
+      window.selectPreset = function (key) {
+        const item = SUBJECT_CATALOG[key];
+        if (!item) return;
+        const textInput = document.getElementById("lesson-text-input");
+        if (textInput) textInput.value = item.defaultTitle;
+        applyLesson(key, item.defaultTitle, "قالب جاهز");
+        showBanner(`تم تحميل قالب "${item.defaultTitle}".`);
+      };
+
+      function detectSubjectFromInput(text) {
+        const t = (text || "").toLowerCase();
+        if (t.includes("مكافئ") || t.includes("محرق") || t.includes("دليل") || t.includes("مماس") || t.includes("هندسة") || t.includes("parabola")) {
+          return "math";
         }
-        addModelPart(coilsGroup, new THREE.Vector3(0, 0.9, 0), matCoils);
-
-        const matAxisField = new THREE.MeshStandardMaterial({
-          color: 0x38bdf8,
-          roughness: 0.25,
-          wireframe: isWireframe
-        });
-        const axisGroup = new THREE.Group();
-        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 4.8, 16), matAxisField);
-        rod.rotation.z = Math.PI / 2;
-        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.52, 20), matAxisField);
-        cone.rotation.z = -Math.PI / 2;
-        cone.position.x = 2.55;
-        axisGroup.add(rod, cone);
-        addModelPart(axisGroup, new THREE.Vector3(0, -1.0, 0), matAxisField);
-
-        const matOuterField = new THREE.MeshStandardMaterial({
-          color: 0xa78bfa,
-          roughness: 0.28,
-          wireframe: isWireframe
-        });
-        const outerGroup = new THREE.Group();
-        const outerLoop1 = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.022, 14, 64), matOuterField);
-        outerLoop1.rotation.y = Math.PI / 2;
-        const outerLoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.82, 0.022, 14, 64), matOuterField);
-        outerLoop2.rotation.y = Math.PI / 2;
-        outerGroup.add(outerLoop1, outerLoop2);
-        addModelPart(outerGroup, new THREE.Vector3(0, 0, 1.1), matOuterField);
-      } else {
-        const matMembrane = new THREE.MeshStandardMaterial({
-          color: 0x34d399,
-          transparent: true,
-          opacity: 0.3,
-          roughness: 0.25,
-          wireframe: isWireframe
-        });
-        const membraneGroup = new THREE.Group();
-        membraneGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.7, 32, 32), matMembrane));
-        addModelPart(membraneGroup, new THREE.Vector3(0.85, 0.4, 0), matMembrane);
-
-        const matNucleus = new THREE.MeshStandardMaterial({
-          color: 0xa78bfa,
-          roughness: 0.25,
-          wireframe: isWireframe
-        });
-        const nucleusGroup = new THREE.Group();
-        const nucMain = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 24), matNucleus);
-        const nucleolus = new THREE.Mesh(
-          new THREE.SphereGeometry(0.2, 16, 16),
-          new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25, wireframe: isWireframe })
-        );
-        nucleolus.position.set(0.18, 0.14, 0.14);
-        nucleusGroup.add(nucMain, nucleolus);
-        addModelPart(nucleusGroup, new THREE.Vector3(-0.75, 1.0, 0.4), matNucleus);
-
-        const matOrganelles = new THREE.MeshStandardMaterial({
-          color: 0xf59e0b,
-          roughness: 0.3,
-          wireframe: isWireframe
-        });
-        const orgGroup = new THREE.Group();
-        [[-0.8, 0.35, 0.65], [0.88, -0.3, 0.55], [0.25, 0.78, -0.72], [-0.4, -0.78, -0.52], [0.65, 0.55, 0.55]].forEach((p, i) => {
-          const o = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), matOrganelles);
-          o.scale.set(1.5, 0.85, 0.85);
-          o.position.set(p[0], p[1], p[2]);
-          if (i % 2 === 1) o.rotation.z = 0.6;
-          orgGroup.add(o);
-        });
-        addModelPart(orgGroup, new THREE.Vector3(0, -1.1, 0.7), matOrganelles);
+        if (t.includes("ذرة") || t.includes("مدار") || t.includes("إلكترون") || t.includes("نواة") || t.includes("كيمياء") || t.includes("atom")) {
+          return "chemistry";
+        }
+        if (t.includes("لولب") || t.includes("وشيعة") || t.includes("مغناطيس") || t.includes("حقل") || t.includes("فيزياء") || t.includes("solenoid")) {
+          return "physics";
+        }
+        if (t.includes("خلية") || t.includes("هيولى") || t.includes("عضي") || t.includes("غشاء") || t.includes("علوم") || t.includes("cell")) {
+          return "biology";
+        }
+        return currentSubjectKey;
       }
 
-      applyExplodePositions();
-    }
+      window.runAnalysisAnd3D = function () {
+        const textInput = document.getElementById("lesson-text-input");
+        const rawText = textInput ? textInput.value.trim() : "";
 
-    function selectPart(idx) {
-      const cat = SUBJECT_CATALOG[currentSubjectKey];
-      if (!cat || !cat.parts[idx]) return;
-      selectedPartIndex = idx;
-      const part = cat.parts[idx];
+        if (!rawText && !currentPhotoDataUrl) {
+          showBanner("يرجى كتابة عنوان الدرس أو وصف الرسمة أو إرفاق صورة أولاً.");
+          return;
+        }
 
-      document.getElementById("part-info-dot").style.backgroundColor = part.color;
-      document.getElementById("part-info-title").textContent = part.name;
-      document.getElementById("part-info-desc").textContent = part.desc;
-      document.getElementById("part-info-card").classList.remove("hidden");
+        const detectedKey = detectSubjectFromInput(rawText);
+        const chosenTitle = rawText || (currentPhotoName ? `درس من صورة: ${currentPhotoName}` : SUBJECT_CATALOG[detectedKey].defaultTitle);
+        const badgeLabel = currentPhotoDataUrl && rawText
+          ? "تحليل نص وصورة"
+          : currentPhotoDataUrl
+          ? "تحليل صورة الدرس"
+          : "تحليل نص الدرس";
 
-      const btns = document.querySelectorAll("#parts-buttons-list button");
-      btns.forEach((btn, i) => {
-        if (i === idx) {
-          btn.className = "px-3 py-1.5 rounded-xl bg-[#38bdf8] text-[#0f172a] text-xs font-extrabold transition flex items-center gap-1.5";
+        const loadingBox = document.getElementById("loading-box");
+        if (loadingBox) loadingBox.classList.remove("hidden");
+
+        setTimeout(function () {
+          if (loadingBox) loadingBox.classList.add("hidden");
+          applyLesson(detectedKey, chosenTitle, badgeLabel);
+          showBanner(`تم تحليل "${chosenTitle}" وتوليد المجسم ثلاثي الأبعاد.`);
+        }, 250);
+      };
+
+      function clearModelParts() {
+        if (!modelRoot) return;
+        while (modelRoot.children.length > 0) {
+          modelRoot.remove(modelRoot.children[0]);
+        }
+        partGroups = [];
+        partExplodeDirs = [];
+        selectedPartIndex = null;
+        const infoCard = document.getElementById("part-info-card");
+        if (infoCard) infoCard.classList.add("hidden");
+      }
+
+      function addModelPart(group, explodeVec) {
+        if (!modelRoot) return;
+        modelRoot.add(group);
+        partGroups.push(group);
+        partExplodeDirs.push(explodeVec);
+      }
+
+      function buildThreeModel(key) {
+        if (!threeReady || typeof THREE === "undefined") return;
+        clearModelParts();
+
+        if (key === "math") {
+          const matSurface = new THREE.MeshStandardMaterial({
+            color: 0x38bdf8,
+            roughness: 0.2,
+            metalness: 0.2,
+            transparent: true,
+            opacity: 0.72,
+            side: THREE.DoubleSide,
+            wireframe: isWireframe
+          });
+          const pts = [];
+          for (let i = 0; i <= 24; i++) {
+            const t = i / 24;
+            const x = t * 2.2;
+            const r = Math.sqrt(x) * 1.5 + 0.04;
+            pts.push(new THREE.Vector2(r, x - 0.9));
+          }
+          const latheGeo = new THREE.LatheGeometry(pts, 42);
+          latheGeo.rotateZ(-Math.PI / 2);
+          const surfaceGroup = new THREE.Group();
+          surfaceGroup.add(new THREE.Mesh(latheGeo, matSurface));
+          addModelPart(surfaceGroup, new THREE.Vector3(0.95, 0.4, 0));
+
+          const matFocus = new THREE.MeshStandardMaterial({
+            color: 0xf59e0b,
+            roughness: 0.25,
+            emissive: 0x92400e,
+            emissiveIntensity: 0.45,
+            wireframe: isWireframe
+          });
+          const focusGroup = new THREE.Group();
+          const focusSphere = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 24), matFocus);
+          focusSphere.position.set(1.15, 0, 0);
+          const haloRing = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.018, 12, 36), matFocus);
+          haloRing.position.set(1.15, 0, 0);
+          haloRing.rotation.y = Math.PI / 3;
+          focusGroup.add(focusSphere, haloRing);
+          addModelPart(focusGroup, new THREE.Vector3(0.4, 1.25, 0.5));
+
+          const matAxis = new THREE.MeshStandardMaterial({
+            color: 0xa78bfa,
+            roughness: 0.3,
+            wireframe: isWireframe
+          });
+          const axisGroup = new THREE.Group();
+          const axisRod = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 4.6, 16), matAxis);
+          axisRod.rotation.z = Math.PI / 2;
+          axisGroup.add(axisRod);
+          addModelPart(axisGroup, new THREE.Vector3(-0.7, -1.0, -0.4));
+        } else if (key === "chemistry") {
+          const matNucleus = new THREE.MeshStandardMaterial({
+            color: 0xf59e0b,
+            roughness: 0.25,
+            wireframe: isWireframe
+          });
+          const matProton = new THREE.MeshStandardMaterial({
+            color: 0xef4444,
+            roughness: 0.3,
+            wireframe: isWireframe
+          });
+          const nucleusGroup = new THREE.Group();
+          const offsets = [[0, 0, 0], [0.22, 0.14, 0.14], [-0.22, 0.14, -0.14], [0.12, -0.18, 0.16], [-0.16, -0.16, -0.16], [0, 0.24, -0.08]];
+          offsets.forEach((o, idx) => {
+            const m = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 20), idx % 2 === 0 ? matNucleus : matProton);
+            m.position.set(o[0], o[1], o[2]);
+            nucleusGroup.add(m);
+          });
+          addModelPart(nucleusGroup, new THREE.Vector3(0, 0, 0));
+
+          const matOrbits = new THREE.MeshStandardMaterial({
+            color: 0x38bdf8,
+            roughness: 0.25,
+            wireframe: isWireframe
+          });
+          const orbitsGroup = new THREE.Group();
+          const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.022, 16, 64), matOrbits);
+          ring1.rotation.x = Math.PI / 3;
+          const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.022, 16, 72), matOrbits);
+          ring2.rotation.set(Math.PI / 4, Math.PI / 6, 0);
+          const ring3 = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.02, 16, 80), matOrbits);
+          ring3.rotation.set(-Math.PI / 5, Math.PI / 3, 0);
+          orbitsGroup.add(ring1, ring2, ring3);
+          addModelPart(orbitsGroup, new THREE.Vector3(0, 1.1, 0));
+
+          const matElectrons = new THREE.MeshStandardMaterial({
+            color: 0x34d399,
+            emissive: 0x065f46,
+            emissiveIntensity: 0.45,
+            wireframe: isWireframe
+          });
+          const electronsGroup = new THREE.Group();
+          [[1.05, 0.25, 0.3], [-1.45, 0.45, 0.4], [1.85, -0.65, -0.5], [-1.1, -0.85, 0.6], [0.6, 1.4, -0.7]].forEach((p) => {
+            const e = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 16), matElectrons);
+            e.position.set(p[0], p[1], p[2]);
+            electronsGroup.add(e);
+          });
+          addModelPart(electronsGroup, new THREE.Vector3(0.7, -1.0, 0.7));
+        } else if (key === "physics") {
+          const matCoils = new THREE.MeshStandardMaterial({
+            color: 0xf59e0b,
+            roughness: 0.28,
+            metalness: 0.25,
+            wireframe: isWireframe
+          });
+          const coilsGroup = new THREE.Group();
+          for (let i = -6; i <= 6; i++) {
+            const loop = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.055, 14, 36), matCoils);
+            loop.rotation.y = Math.PI / 2;
+            loop.position.x = i * 0.24;
+            coilsGroup.add(loop);
+          }
+          addModelPart(coilsGroup, new THREE.Vector3(0, 0.9, 0));
+
+          const matAxisField = new THREE.MeshStandardMaterial({
+            color: 0x38bdf8,
+            roughness: 0.25,
+            wireframe: isWireframe
+          });
+          const axisGroup = new THREE.Group();
+          const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 4.8, 16), matAxisField);
+          rod.rotation.z = Math.PI / 2;
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.52, 20), matAxisField);
+          cone.rotation.z = -Math.PI / 2;
+          cone.position.x = 2.55;
+          axisGroup.add(rod, cone);
+          addModelPart(axisGroup, new THREE.Vector3(0, -1.0, 0));
+
+          const matOuterField = new THREE.MeshStandardMaterial({
+            color: 0xa78bfa,
+            roughness: 0.28,
+            wireframe: isWireframe
+          });
+          const outerGroup = new THREE.Group();
+          const outerLoop1 = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.022, 14, 64), matOuterField);
+          outerLoop1.rotation.y = Math.PI / 2;
+          const outerLoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.82, 0.022, 14, 64), matOuterField);
+          outerLoop2.rotation.y = Math.PI / 2;
+          outerGroup.add(outerLoop1, outerLoop2);
+          addModelPart(outerGroup, new THREE.Vector3(0, 0, 1.1));
         } else {
-          btn.className = "px-3 py-1.5 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition flex items-center gap-1.5";
+          const matMembrane = new THREE.MeshStandardMaterial({
+            color: 0x34d399,
+            transparent: true,
+            opacity: 0.3,
+            roughness: 0.25,
+            wireframe: isWireframe
+          });
+          const membraneGroup = new THREE.Group();
+          membraneGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.7, 32, 32), matMembrane));
+          addModelPart(membraneGroup, new THREE.Vector3(0.85, 0.4, 0));
+
+          const matNucleus = new THREE.MeshStandardMaterial({
+            color: 0xa78bfa,
+            roughness: 0.25,
+            wireframe: isWireframe
+          });
+          const matNucleolus = new THREE.MeshStandardMaterial({
+            color: 0x38bdf8,
+            roughness: 0.25,
+            wireframe: isWireframe
+          });
+          const nucleusGroup = new THREE.Group();
+          const nucMain = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 24), matNucleus);
+          const nucleolus = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), matNucleolus);
+          nucleolus.position.set(0.18, 0.14, 0.14);
+          nucleusGroup.add(nucMain, nucleolus);
+          addModelPart(nucleusGroup, new THREE.Vector3(-0.75, 1.0, 0.4));
+
+          const matOrganelles = new THREE.MeshStandardMaterial({
+            color: 0xf59e0b,
+            roughness: 0.3,
+            wireframe: isWireframe
+          });
+          const orgGroup = new THREE.Group();
+          [[-0.8, 0.35, 0.65], [0.88, -0.3, 0.55], [0.25, 0.78, -0.72], [-0.4, -0.78, -0.52], [0.65, 0.55, 0.55]].forEach((p, i) => {
+            const o = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), matOrganelles);
+            o.scale.set(1.5, 0.85, 0.85);
+            o.position.set(p[0], p[1], p[2]);
+            if (i % 2 === 1) o.rotation.z = 0.6;
+            orgGroup.add(o);
+          });
+          addModelPart(orgGroup, new THREE.Vector3(0, -1.1, 0.7));
         }
-      });
 
-      partGroups.forEach((grp, i) => {
-        grp.scale.setScalar(i === idx ? 1.12 : 0.92);
-      });
-    }
-
-    function clearSelectedPart() {
-      selectedPartIndex = null;
-      document.getElementById("part-info-card").classList.add("hidden");
-      partGroups.forEach((grp) => grp.scale.setScalar(1.0));
-      renderPartButtons();
-    }
-
-    function renderPartButtons() {
-      const cat = SUBJECT_CATALOG[currentSubjectKey];
-      const container = document.getElementById("parts-buttons-list");
-      container.innerHTML = "";
-      cat.parts.forEach((part, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.onclick = () => selectPart(idx);
-        const isActive = selectedPartIndex === idx;
-        btn.className = isActive
-          ? "px-3 py-1.5 rounded-xl bg-[#38bdf8] text-[#0f172a] text-xs font-extrabold transition flex items-center gap-1.5"
-          : "px-3 py-1.5 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition flex items-center gap-1.5";
-        btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${part.color}"></span><span>${part.name}</span>`;
-        container.appendChild(btn);
-      });
-    }
-
-    function renderStructuredExplanation(cat, customTitle, badgeLabel) {
-      document.getElementById("explanation-source-badge").textContent = badgeLabel || "تحليل سندك الذكي";
-
-      let summaryText = cat.summary;
-      if (customTitle && customTitle !== cat.defaultTitle) {
-        summaryText = `${customTitle} — ${cat.summary}`;
+        applyExplodePositions();
       }
-      if (currentPhotoDataUrl) {
-        summaryText += " (تم إرفاق صورة الدرس للمراجعة والمطابقة مع المجسم ثلاثي الأبعاد).";
-      }
-      document.getElementById("explanation-summary").textContent = summaryText;
 
-      const lawsUl = document.getElementById("explanation-laws");
-      lawsUl.innerHTML = "";
-      cat.laws.forEach((law, idx) => {
-        const li = document.createElement("li");
-        li.className = "rounded-xl bg-[#070c17]/80 border border-[#334155] p-3 text-xs sm:text-sm text-slate-200 leading-relaxed flex items-start gap-2.5";
-        li.innerHTML = `<span class="w-5 h-5 rounded-full bg-[#38bdf8]/15 text-[#38bdf8] font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span><span>${law}</span>`;
-        lawsUl.appendChild(li);
-      });
+      window.selectPart = function (idx) {
+        const cat = SUBJECT_CATALOG[currentSubjectKey];
+        if (!cat || !cat.parts[idx]) return;
+        selectedPartIndex = idx;
+        const part = cat.parts[idx];
 
-      const partsGrid = document.getElementById("explanation-parts-grid");
-      partsGrid.innerHTML = "";
-      cat.parts.forEach((part, idx) => {
-        const card = document.createElement("div");
-        card.onclick = () => selectPart(idx);
-        card.className = "rounded-xl bg-[#070c17]/80 hover:bg-slate-800/80 border border-[#334155] hover:border-[#38bdf8]/60 p-3 cursor-pointer transition space-y-1";
-        card.innerHTML = `
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${part.color}"></span>
-            <span class="text-xs sm:text-sm font-extrabold text-white">${part.name}</span>
-          </div>
-          <p class="text-xs text-slate-300 leading-relaxed">${part.desc}</p>
-        `;
-        partsGrid.appendChild(card);
-      });
-    }
+        const dot = document.getElementById("part-info-dot");
+        const title = document.getElementById("part-info-title");
+        const desc = document.getElementById("part-info-desc");
+        const card = document.getElementById("part-info-card");
 
-    function applyLesson(subjectKey, title, badgeLabel = "تحليل سندك الذكي") {
-      const cat = SUBJECT_CATALOG[subjectKey] || SUBJECT_CATALOG.math;
-      currentSubjectKey = cat.key;
-      currentLessonTitle = title || cat.defaultTitle;
+        if (dot) dot.style.backgroundColor = part.color;
+        if (title) title.textContent = part.name;
+        if (desc) desc.textContent = part.desc;
+        if (card) card.classList.remove("hidden");
 
-      document.getElementById("viewer-subject-tag").textContent = cat.subjectName;
-      document.getElementById("viewer-lesson-title").textContent = currentLessonTitle;
+        const btns = document.querySelectorAll("#parts-buttons-list button");
+        btns.forEach((btn, i) => {
+          btn.className = i === idx
+            ? "px-3 py-1.5 rounded-xl bg-[#38bdf8] text-[#0f172a] text-xs font-extrabold transition flex items-center gap-1.5"
+            : "px-3 py-1.5 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition flex items-center gap-1.5";
+        });
 
-      buildThreeModel(cat.key);
-      renderPartButtons();
-      renderStructuredExplanation(cat, currentLessonTitle, badgeLabel);
-    }
-
-    function handleExplodeChange(val) {
-      explodeRatio = Number(val) / 100;
-      document.getElementById("explode-value-label").textContent = `${val}%`;
-      applyExplodePositions();
-    }
-
-    function applyExplodePositions() {
-      partGroups.forEach((grp, idx) => {
-        const dir = partExplodeDirs[idx];
-        if (!dir) return;
-        grp.position.set(dir.x * explodeRatio, dir.y * explodeRatio, dir.z * explodeRatio);
-      });
-    }
-
-    function toggleWireframeMode() {
-      isWireframe = !isWireframe;
-      const btn = document.getElementById("wireframe-toggle-btn");
-      if (isWireframe) {
-        btn.className = "py-2 px-3 rounded-xl bg-[#38bdf8]/20 border border-[#38bdf8] text-[#38bdf8] text-xs font-extrabold transition";
-      } else {
-        btn.className = "py-2 px-3 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition";
-      }
-      buildThreeModel(currentSubjectKey);
-      if (selectedPartIndex !== null) selectPart(selectedPartIndex);
-    }
-
-    function toggleAutoRotate() {
-      autoRotateEnabled = !autoRotateEnabled;
-      const btn = document.getElementById("auto-rotate-btn");
-      if (autoRotateEnabled) {
-        btn.className = "px-3 py-1.5 rounded-xl bg-[#38bdf8]/15 border border-[#38bdf8]/40 text-[#38bdf8] text-xs font-bold transition";
-      } else {
-        btn.className = "px-3 py-1.5 rounded-xl bg-[#070c17] hover:bg-slate-800 border border-[#334155] text-slate-300 text-xs font-bold transition";
-      }
-    }
-
-    function adjustZoom(delta) {
-      cameraDistance = Math.max(3.2, Math.min(11.5, cameraDistance + delta));
-      camera.position.z = cameraDistance;
-    }
-
-    function resetViewAngles() {
-      cameraDistance = 6.2;
-      camera.position.set(0, 1.6, cameraDistance);
-      camera.lookAt(0, 0, 0);
-      modelRoot.rotation.set(0, 0, 0);
-      explodeRatio = 0;
-      document.getElementById("explode-range").value = 0;
-      document.getElementById("explode-value-label").textContent = "0%";
-      applyExplodePositions();
-      clearSelectedPart();
-    }
-
-    let isPointerDown = false;
-    let lastX = 0;
-    let lastY = 0;
-    let pinchStartDist = null;
-
-    viewportEl.addEventListener("pointerdown", (e) => {
-      isPointerDown = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-
-    window.addEventListener("pointerup", () => {
-      isPointerDown = false;
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!isPointerDown) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      modelRoot.rotation.y += dx * 0.012;
-      modelRoot.rotation.x = Math.max(-1.25, Math.min(1.25, modelRoot.rotation.x + dy * 0.012));
-    });
-
-    viewportEl.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      adjustZoom(e.deltaY * 0.004);
-    }, { passive: false });
-
-    viewportEl.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 2) {
-        const dx = e.touches[0].clientX - e.touches[1].clientX;
-        const dy = e.touches[0].clientY - e.touches[1].clientY;
-        pinchStartDist = Math.hypot(dx, dy);
-      }
-    }, { passive: true });
-
-    viewportEl.addEventListener("touchmove", (e) => {
-      if (e.touches.length === 2 && pinchStartDist) {
-        const dx = e.touches[0].clientX - e.touches[1].clientX;
-        const dy = e.touches[0].clientY - e.touches[1].clientY;
-        const dist = Math.hypot(dx, dy);
-        const diff = (pinchStartDist - dist) * 0.015;
-        pinchStartDist = dist;
-        adjustZoom(diff);
-      }
-    }, { passive: true });
-
-    viewportEl.addEventListener("touchend", () => {
-      pinchStartDist = null;
-    });
-
-    function resizeThreeViewport() {
-      const w = Math.max(1, viewportEl.clientWidth);
-      const h = Math.max(1, viewportEl.clientHeight);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    }
-
-    window.addEventListener("resize", resizeThreeViewport);
-
-    function getSavedLessons() {
-      try {
-        return JSON.parse(localStorage.getItem(SAVED_STORAGE_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function updateSavedBadge() {
-      const list = getSavedLessons();
-      document.getElementById("saved-badge").textContent = String(list.length);
-    }
-
-    function saveCurrentLessonToLibrary() {
-      const cat = SUBJECT_CATALOG[currentSubjectKey] || SUBJECT_CATALOG.math;
-      const list = getSavedLessons();
-      const entry = {
-        id: Date.now(),
-        subjectKey: currentSubjectKey,
-        subjectName: cat.subjectName,
-        title: currentLessonTitle,
-        savedAt: new Date().toLocaleDateString("ar-SY")
+        partGroups.forEach((grp, i) => {
+          grp.scale.setScalar(i === idx ? 1.12 : 0.92);
+        });
       };
-      list.unshift(entry);
-      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
-      updateSavedBadge();
-      renderSavedLessonsList();
-      showBanner(`تم حفظ "${currentLessonTitle}" في دروسي المحفوظة.`);
-    }
 
-    function openSavedLesson(id) {
-      const list = getSavedLessons();
-      const found = list.find((item) => item.id === id);
-      if (!found) return;
-      document.getElementById("lesson-text-input").value = found.title;
-      applyLesson(found.subjectKey, found.title, "درس محفوظ");
-      switchTab("studio");
-      showBanner(`تم فتح الدرس المحفوظ: ${found.title}`);
-    }
+      window.clearSelectedPart = function () {
+        selectedPartIndex = null;
+        const card = document.getElementById("part-info-card");
+        if (card) card.classList.add("hidden");
+        partGroups.forEach((grp) => grp.scale.setScalar(1.0));
+        renderPartButtons();
+      };
 
-    function deleteSavedLesson(id) {
-      const next = getSavedLessons().filter((item) => item.id !== id);
-      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(next));
-      updateSavedBadge();
-      renderSavedLessonsList();
-    }
-
-    function clearAllSavedLessons() {
-      localStorage.removeItem(SAVED_STORAGE_KEY);
-      updateSavedBadge();
-      renderSavedLessonsList();
-      showBanner("تم مسح جميع الدروس المحفوظة.");
-    }
-
-    function renderSavedLessonsList() {
-      const container = document.getElementById("saved-lessons-container");
-      const list = getSavedLessons();
-      if (!list.length) {
-        container.innerHTML = `
-          <div class="rounded-2xl bg-[#070c17]/80 border border-[#334155] p-6 text-center space-y-2">
-            <div class="text-2xl">📭</div>
-            <div class="text-sm font-bold text-slate-200">لا توجد دروس محفوظة بعد</div>
-            <p class="text-xs text-slate-400">اضغط على زر "حفظ الدرس" داخل الاستوديو لحفظ الدروس والمجسمات هنا.</p>
-          </div>
-        `;
-        return;
+      function renderPartButtons() {
+        const cat = SUBJECT_CATALOG[currentSubjectKey];
+        const container = document.getElementById("parts-buttons-list");
+        if (!cat || !container) return;
+        container.innerHTML = "";
+        cat.parts.forEach((part, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.onclick = function () { selectPart(idx); };
+          const isActive = selectedPartIndex === idx;
+          btn.className = isActive
+            ? "px-3 py-1.5 rounded-xl bg-[#38bdf8] text-[#0f172a] text-xs font-extrabold transition flex items-center gap-1.5"
+            : "px-3 py-1.5 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition flex items-center gap-1.5";
+          btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${part.color}"></span><span>${part.name}</span>`;
+          container.appendChild(btn);
+        });
       }
 
-      container.innerHTML = "";
-      list.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "rounded-2xl bg-[#070c17]/80 border border-[#334155] p-3.5 flex items-center justify-between gap-3 flex-wrap";
-        card.innerHTML = `
-          <div class="min-w-0 space-y-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#38bdf8]/15 text-[#38bdf8]">${item.subjectName}</span>
-              <span class="text-xs sm:text-sm font-extrabold text-white truncate">${item.title}</span>
+      function renderStructuredExplanation(cat, customTitle, badgeLabel) {
+        const badgeEl = document.getElementById("explanation-source-badge");
+        const summaryEl = document.getElementById("explanation-summary");
+        const lawsUl = document.getElementById("explanation-laws");
+        const partsGrid = document.getElementById("explanation-parts-grid");
+
+        if (badgeEl) badgeEl.textContent = badgeLabel || "تحليل سندك الذكي";
+
+        let summaryText = cat.summary;
+        if (customTitle && customTitle !== cat.defaultTitle) {
+          summaryText = `${customTitle} — ${cat.summary}`;
+        }
+        if (currentPhotoDataUrl) {
+          summaryText += " (تم إرفاق صورة الدرس للمراجعة والمطابقة مع المجسم ثلاثي الأبعاد).";
+        }
+        if (summaryEl) summaryEl.textContent = summaryText;
+
+        if (lawsUl) {
+          lawsUl.innerHTML = "";
+          cat.laws.forEach((law, idx) => {
+            const li = document.createElement("li");
+            li.className = "rounded-xl bg-[#070c17]/80 border border-[#334155] p-3 text-xs sm:text-sm text-slate-200 leading-relaxed flex items-start gap-2.5";
+            li.innerHTML = `<span class="w-5 h-5 rounded-full bg-[#38bdf8]/15 text-[#38bdf8] font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span><span>${law}</span>`;
+            lawsUl.appendChild(li);
+          });
+        }
+
+        if (partsGrid) {
+          partsGrid.innerHTML = "";
+          cat.parts.forEach((part, idx) => {
+            const card = document.createElement("div");
+            card.onclick = function () { selectPart(idx); };
+            card.className = "rounded-xl bg-[#070c17]/80 hover:bg-slate-800/80 border border-[#334155] hover:border-[#38bdf8]/60 p-3 cursor-pointer transition space-y-1";
+            card.innerHTML = `
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${part.color}"></span>
+                <span class="text-xs sm:text-sm font-extrabold text-white">${part.name}</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">${part.desc}</p>
+            `;
+            partsGrid.appendChild(card);
+          });
+        }
+      }
+
+      function applyLesson(subjectKey, title, badgeLabel) {
+        const cat = SUBJECT_CATALOG[subjectKey] || SUBJECT_CATALOG.math;
+        currentSubjectKey = cat.key;
+        currentLessonTitle = title || cat.defaultTitle;
+
+        const tagEl = document.getElementById("viewer-subject-tag");
+        const titleEl = document.getElementById("viewer-lesson-title");
+        if (tagEl) tagEl.textContent = cat.subjectName;
+        if (titleEl) titleEl.textContent = currentLessonTitle;
+
+        buildThreeModel(cat.key);
+        renderPartButtons();
+        renderStructuredExplanation(cat, currentLessonTitle, badgeLabel || "تحليل سندك الذكي");
+      }
+
+      window.handleExplodeChange = function (val) {
+        explodeRatio = Number(val) / 100;
+        const label = document.getElementById("explode-value-label");
+        if (label) label.textContent = `${val}%`;
+        applyExplodePositions();
+      };
+
+      function applyExplodePositions() {
+        partGroups.forEach((grp, idx) => {
+          const dir = partExplodeDirs[idx];
+          if (!dir) return;
+          grp.position.set(dir.x * explodeRatio, dir.y * explodeRatio, dir.z * explodeRatio);
+        });
+      }
+
+      window.toggleWireframeMode = function () {
+        isWireframe = !isWireframe;
+        const btn = document.getElementById("wireframe-toggle-btn");
+        if (btn) {
+          btn.className = isWireframe
+            ? "py-2 px-3 rounded-xl bg-[#38bdf8]/20 border border-[#38bdf8] text-[#38bdf8] text-xs font-extrabold transition"
+            : "py-2 px-3 rounded-xl bg-[#070c17]/80 hover:bg-slate-800 border border-[#334155] text-slate-200 text-xs font-bold transition";
+        }
+        buildThreeModel(currentSubjectKey);
+        if (selectedPartIndex !== null) selectPart(selectedPartIndex);
+      };
+
+      window.toggleAutoRotate = function () {
+        autoRotateEnabled = !autoRotateEnabled;
+        const btn = document.getElementById("auto-rotate-btn");
+        if (btn) {
+          btn.className = autoRotateEnabled
+            ? "px-3 py-1.5 rounded-xl bg-[#38bdf8]/15 border border-[#38bdf8]/40 text-[#38bdf8] text-xs font-bold transition"
+            : "px-3 py-1.5 rounded-xl bg-[#070c17] hover:bg-slate-800 border border-[#334155] text-slate-300 text-xs font-bold transition";
+        }
+      };
+
+      window.adjustZoom = function (delta) {
+        cameraDistance = Math.max(3.2, Math.min(11.5, cameraDistance + delta));
+        if (camera) camera.position.z = cameraDistance;
+      };
+
+      window.resetViewAngles = function () {
+        cameraDistance = 6.2;
+        if (camera) {
+          camera.position.set(0, 1.6, cameraDistance);
+          camera.lookAt(0, 0, 0);
+        }
+        if (modelRoot) modelRoot.rotation.set(0, 0, 0);
+        explodeRatio = 0;
+        const rangeInput = document.getElementById("explode-range");
+        const label = document.getElementById("explode-value-label");
+        if (rangeInput) rangeInput.value = 0;
+        if (label) label.textContent = "0%";
+        applyExplodePositions();
+        clearSelectedPart();
+      };
+
+      function resizeThreeViewport() {
+        const viewportEl = document.getElementById("three-viewport");
+        if (!threeReady || !viewportEl || !camera || !renderer) return;
+        const w = Math.max(1, viewportEl.clientWidth);
+        const h = Math.max(1, viewportEl.clientHeight);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+
+      window.addEventListener("resize", resizeThreeViewport);
+
+      function getSavedLessons() {
+        try {
+          return JSON.parse(localStorage.getItem(SAVED_STORAGE_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function updateSavedBadge() {
+        const list = getSavedLessons();
+        const badge = document.getElementById("saved-badge");
+        if (badge) badge.textContent = String(list.length);
+      }
+
+      window.saveCurrentLessonToLibrary = function () {
+        const cat = SUBJECT_CATALOG[currentSubjectKey] || SUBJECT_CATALOG.math;
+        const list = getSavedLessons();
+        const entry = {
+          id: Date.now(),
+          subjectKey: currentSubjectKey,
+          subjectName: cat.subjectName,
+          title: currentLessonTitle,
+          savedAt: new Date().toLocaleDateString("ar-SY")
+        };
+        list.unshift(entry);
+        localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+        updateSavedBadge();
+        renderSavedLessonsList();
+        showBanner(`تم حفظ "${currentLessonTitle}" في دروسي المحفوظة.`);
+      };
+
+      window.openSavedLesson = function (id) {
+        const list = getSavedLessons();
+        const found = list.find((item) => item.id === id);
+        if (!found) return;
+        const input = document.getElementById("lesson-text-input");
+        if (input) input.value = found.title;
+        applyLesson(found.subjectKey, found.title, "درس محفوظ");
+        switchTab("studio");
+        showBanner(`تم فتح الدرس المحفوظ: ${found.title}`);
+      };
+
+      window.deleteSavedLesson = function (id) {
+        const next = getSavedLessons().filter((item) => item.id !== id);
+        localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(next));
+        updateSavedBadge();
+        renderSavedLessonsList();
+      };
+
+      window.clearAllSavedLessons = function () {
+        localStorage.removeItem(SAVED_STORAGE_KEY);
+        updateSavedBadge();
+        renderSavedLessonsList();
+        showBanner("تم مسح جميع الدروس المحفوظة.");
+      };
+
+      function renderSavedLessonsList() {
+        const container = document.getElementById("saved-lessons-container");
+        const list = getSavedLessons();
+        if (!container) return;
+
+        if (!list.length) {
+          container.innerHTML = `
+            <div class="rounded-2xl bg-[#070c17]/80 border border-[#334155] p-6 text-center space-y-2">
+              <div class="text-2xl">📭</div>
+              <div class="text-sm font-bold text-slate-200">لا توجد دروس محفوظة بعد</div>
+              <p class="text-xs text-slate-400">اضغط على زر "حفظ الدرس" داخل الاستوديو لحفظ الدروس والمجسمات هنا.</p>
             </div>
-            <div class="text-[11px] text-slate-400">تاريخ الحفظ: ${item.savedAt || ""}</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onclick="openSavedLesson(${item.id})"
-              class="px-3 py-1.5 rounded-xl bg-[#38bdf8] hover:bg-sky-400 text-[#0f172a] text-xs font-extrabold transition"
-            >
-              فتح
-            </button>
-            <button
-              type="button"
-              onclick="deleteSavedLesson(${item.id})"
-              class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-bold transition"
-            >
-              حذف
-            </button>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
+          `;
+          return;
+        }
 
-    function animateScene() {
-      requestAnimationFrame(animateScene);
-      if (!isPointerDown && autoRotateEnabled) {
-        modelRoot.rotation.y += 0.0045;
+        container.innerHTML = "";
+        list.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "rounded-2xl bg-[#070c17]/80 border border-[#334155] p-3.5 flex items-center justify-between gap-3 flex-wrap";
+          card.innerHTML = `
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#38bdf8]/15 text-[#38bdf8]">${item.subjectName}</span>
+                <span class="text-xs sm:text-sm font-extrabold text-white truncate">${item.title}</span>
+              </div>
+              <div class="text-[11px] text-slate-400">تاريخ الحفظ: ${item.savedAt || ""}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="openSavedLesson(${item.id})"
+                class="px-3 py-1.5 rounded-xl bg-[#38bdf8] hover:bg-sky-400 text-[#0f172a] text-xs font-extrabold transition"
+              >
+                فتح
+              </button>
+              <button
+                type="button"
+                onclick="deleteSavedLesson(${item.id})"
+                class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-bold transition"
+              >
+                حذف
+              </button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
       }
-      renderer.render(scene, camera);
-    }
 
-    applyLesson("math", SUBJECT_CATALOG.math.defaultTitle, "تحليل سندك الذكي");
-    updateSavedBadge();
-    renderSavedLessonsList();
-    animateScene();
+      function animateScene() {
+        if (!threeReady || !renderer || !scene || !camera) return;
+        requestAnimationFrame(animateScene);
+        if (!isPointerDown && autoRotateEnabled && modelRoot) {
+          modelRoot.rotation.y += 0.0045;
+        }
+        renderer.render(scene, camera);
+      }
+
+      applyLesson("math", SUBJECT_CATALOG.math.defaultTitle, "تحليل سندك الذكي");
+      updateSavedBadge();
+      renderSavedLessonsList();
+      initThreeScene();
+    })();
   </script>
 </body>
 </html>
